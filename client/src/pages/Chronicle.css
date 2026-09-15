@@ -80,6 +80,9 @@
 .chronicle-chapter-head h2 { color: #432f1e; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: clamp(23px, 3.3vw, 31px); line-height: 1.25; margin: 0; letter-spacing: .035em; text-wrap: pretty; }
 .chronicle-prose { font-family: 'Noto Serif TC', serif; font-size: 16px; line-height: 2.08; letter-spacing: .035em; text-wrap: pretty; }
 .chronicle-prose p { margin: 0 0 1.15em; }
+.chronicle-illustration { margin: 36px 0 8px; }
+.chronicle-illustration img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid rgba(103, 62, 22, .38); box-shadow: 0 14px 28px rgba(86, 50, 15, .18); filter: saturate(.88) sepia(.06); }
+.chronicle-illustration figcaption { margin-top: 10px; color: #7a512b; font-family: 'Noto Serif TC', serif; font-size: 11px; letter-spacing: .12em; text-align: center; }
 .chronicle-chapter blockquote { color: #6c321d; font-family: 'Noto Serif TC', serif; font-size: clamp(18px, 2.5vw, 22px); line-height: 1.72; text-align: center; margin: 33px 5px 0; padding: 23px 28px; border-top: 1px solid rgba(133, 47, 34, .45); border-bottom: 1px solid rgba(133, 47, 34, .45); font-weight: 700; text-wrap: pretty; }
 .chronicle-vow { text-align: center; color: #5d321e; font-family: 'Noto Serif TC', serif; font-size: 18px; line-height: 1.9; margin: 28px 0 6px; }
 .chronicle-vow p { margin: 0; }
@@ -128,6 +131,8 @@
   .chronicle-chapter-head h2 { font-size: 24px; }
   .chronicle-prose { font-size: 15px; line-height: 2; letter-spacing: .02em; }
   .chronicle-prose p { margin-bottom: 1em; }
+  .chronicle-illustration { margin: 29px 0 5px; }
+  .chronicle-illustration figcaption { font-size: 10px; letter-spacing: .08em; }
   .chronicle-chapter blockquote { margin: 28px 0 0; padding: 18px 9px; font-size: 18px; }
   .chronicle-vow { font-size: 17px; }
   .chronicle-footer { padding: 22px 18px 32px; font-size: 9px; letter-spacing: .08em; }

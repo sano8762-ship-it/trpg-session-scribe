@@ -7,6 +7,7 @@ type Section = {
   numeral: string;
   title: string;
   paragraphs: string[];
+  illustration?: { src: string; alt: string; caption: string };
   pullQuote?: string;
   pullQuoteAfter?: number;
   vow?: string[];
@@ -25,6 +26,11 @@ const sections: Section[] = [
       "那聲響引出了屋內的修女。我立刻向她道歉，告訴她我原本只是想把石頭扶正，並沒有破壞神殿的意思。幸好她接受了我的道歉，也原諒了我。",
       "修女告訴我，旁邊的酒館裡有矮人同胞。於是我便朝酒館的方向走去。",
     ],
+    illustration: {
+      src: "/manus-storage/our_phandalin_illustration_shrine_36c2326a.png",
+      alt: "凡達林中央廣場上由亂石堆成的小型石製神殿與修女",
+      caption: "凡達林中央廣場上的石製神殿",
+    },
   },
   {
     id: "companions",
@@ -37,6 +43,11 @@ const sections: Section[] = [
       "聽到這裡，我知道我們有著相同的目標。他們願意為凡達林清理威脅，也願意為這座城鎮出力。對我來說，這就已經足夠了。",
       "凡達林是我們矮人的城鎮，礦坑也是我們留下的東西。既然鎮上有威脅，而礦坑裡又可能藏著莫拉丁的神殿，我便和我的新隊友一同前往井底。",
     ],
+    illustration: {
+      src: "/manus-storage/our_phandalin_illustration_tavern_1ca7a197.png",
+      alt: "哈爾丁在凡達林酒館與瓦里斯、謝里和帕克初次相遇",
+      caption: "在酒館裡，陌生人第一次向我伸出手",
+    },
     pullQuote: "從我知道他們也在幫助凡達林的那一刻起，他們就是我的隊友。",
     pullQuoteAfter: 3,
   },
@@ -51,6 +62,11 @@ const sections: Section[] = [
       "是我們闖進了牠覓食的地方，干擾了牠原本正在做的事。對牠而言，我們才是突然闖入、打斷牠進食的人。這讓我重新看待眼前這隻生物。",
       "牠的模樣或許令人不適，牠生活的地方也不是一般人願意靠近的地方，但牠只是用自己的方式活著，也替凡達林處理著其他人不願意碰的污物。我原本以為自己是來清除城鎮的威脅，卻在井底發現，我們也可能只是打擾了另一個居民生活的外來者。",
     ],
+    illustration: {
+      src: "/manus-storage/our_phandalin_illustration_otyugh_62859012.png",
+      alt: "四名冒險者在凡達林井底面對奧圖格",
+      caption: "井底的奧圖格：一場起於誤會的衝突",
+    },
   },
   {
     id: "mine",
@@ -62,6 +78,11 @@ const sections: Section[] = [
       "奧圖格看見被挖開的洞口後，便爬了進去。牠很快就消失在礦坑深處。我不知道牠是把那裡當成了新的棲身之處，還是在裡面察覺到了什麼，但至少可以確定，牠並沒有離開這片地下通道。",
       "我們決定先回凡達林休息、補充物資，隔天再回到井底，繼續探索這座重新開啟的礦坑。",
     ],
+    illustration: {
+      src: "/manus-storage/our_phandalin_illustration_mine_9ca2c68f.png",
+      alt: "奧圖格爬進四名冒險者挖開的崩塌礦坑通道",
+      caption: "崩塌的礦坑重新露出通往東方的道路",
+    },
   },
   {
     id: "shrine",
@@ -75,6 +96,11 @@ const sections: Section[] = [
       "我在廣場旁坐了下來，開始清理自己的盔甲。鏈甲上沾著從井底帶出的灰塵與污泥。我用布一片一片擦過那些金屬環，將能擦掉的髒污清理乾淨，再仔細檢查那些已經出現磨損的地方。這是我現在能做的事。",
       "我還修不好那座神殿，也沒有足夠的錢購買更多工具或材料。但至少，我可以讓自己的盔甲維持良好，讓它在下一次戰鬥來臨時，繼續替我擋下攻擊。只是擦著擦著，我的眼神總會不自覺地飄向那座小小的神殿。我不知道它還能維持多久，也不知道自己什麼時候才有能力修復它。但我知道，這座神殿不能一直這樣下去。",
     ],
+    illustration: {
+      src: "/manus-storage/our_phandalin_illustration_shrine_care_56f17780.png",
+      alt: "哈爾丁在凡達林廣場清理鏈甲並注視著由氣運堆成的神殿",
+      caption: "我能做的，先是讓自己的盔甲保持鋒利",
+    },
   },
   {
     id: "fortress",
@@ -216,6 +242,12 @@ export default function Chronicle() {
               {section.vow && <div className="chronicle-vow">{section.vow.map(line => <p key={line}>{line}</p>)}</div>}
               {section.pullQuote && section.pullQuoteAfter === undefined && <blockquote>{section.pullQuote}</blockquote>}
               {section.closing && <p className="chronicle-closing">{section.closing}</p>}
+              {section.illustration && (
+                <figure className="chronicle-illustration">
+                  <img src={section.illustration.src} alt={section.illustration.alt} loading="lazy" decoding="async" />
+                  <figcaption>{section.illustration.caption}</figcaption>
+                </figure>
+              )}
             </section>
           ))}
           <footer className="chronicle-continuation">
