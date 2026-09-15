@@ -79,7 +79,7 @@ const sections: Section[] = [
       "我們決定先回凡達林休息、補充物資，隔天再回到井底，繼續探索這座重新開啟的礦坑。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_mine_9ca2c68f.png",
+      src: "/manus-storage/our_phandalin_illustration_mine_v2_236604c6.png",
       alt: "奧圖格爬進四名冒險者挖開的崩塌礦坑通道",
       caption: "崩塌的礦坑重新露出通往東方的道路",
     },
