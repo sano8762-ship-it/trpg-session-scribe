@@ -80,7 +80,6 @@
 .chronicle-chapter-head h2 { color: #432f1e; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: clamp(23px, 3.3vw, 31px); line-height: 1.25; margin: 0; letter-spacing: .035em; text-wrap: pretty; }
 .chronicle-prose { font-family: 'Noto Serif TC', serif; font-size: 16px; line-height: 2.08; letter-spacing: .035em; text-wrap: pretty; }
 .chronicle-prose p { margin: 0 0 1.15em; }
-.chronicle-prose p:first-child::first-letter { color: var(--ember); font-size: 2.9em; font-weight: 700; float: left; line-height: .77; margin: .14em .11em 0 0; }
 .chronicle-chapter blockquote { color: #6c321d; font-family: 'Noto Serif TC', serif; font-size: clamp(18px, 2.5vw, 22px); line-height: 1.72; text-align: center; margin: 33px 5px 0; padding: 23px 28px; border-top: 1px solid rgba(133, 47, 34, .45); border-bottom: 1px solid rgba(133, 47, 34, .45); font-weight: 700; text-wrap: pretty; }
 .chronicle-vow { text-align: center; color: #5d321e; font-family: 'Noto Serif TC', serif; font-size: 18px; line-height: 1.9; margin: 28px 0 6px; }
 .chronicle-vow p { margin: 0; }
