@@ -205,10 +205,10 @@ export default function Chronicle() {
             <button
               type="button"
               className="chronicle-image-button chronicle-cover-button"
-              onClick={() => setLightboxImage({ src: "/manus-storage/our_phandalin_journal_cover_a_eadfdee7.png", alt: "《我們的凡達林》冒險日誌封面", caption: "《我們的凡達林》冒險日誌封面" })}
+              onClick={() => setLightboxImage({ src: "/manus-storage/our_phandalin_selected_journal_cover_393aceef.png", alt: "《我們的凡達林》冒險日誌封面", caption: "《我們的凡達林》冒險日誌封面" })}
               aria-label="放大冒險日誌封面"
             >
-              <img src="/manus-storage/our_phandalin_journal_cover_a_eadfdee7.png" alt="《我們的凡達林》冒險日誌封面" />
+              <img src="/manus-storage/our_phandalin_selected_journal_cover_393aceef.png" alt="《我們的凡達林》冒險日誌封面" />
               <span className="chronicle-image-hint" aria-hidden="true"><Maximize2 size={14} /> 點擊放大</span>
             </button>
           </div>
