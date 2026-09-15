@@ -27,7 +27,7 @@ const sections: Section[] = [
       "修女告訴我，旁邊的酒館裡有矮人同胞。於是我便朝酒館的方向走去。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_shrine_36c2326a.png",
+      src: "/manus-storage/our_phandalin_illustration_shrine_v3_0b06ec6f.png",
       alt: "凡達林中央廣場上由亂石堆成的小型石製神殿與修女",
       caption: "凡達林中央廣場上的石製神殿",
     },
@@ -44,7 +44,7 @@ const sections: Section[] = [
       "凡達林是我們矮人的城鎮，礦坑也是我們留下的東西。既然鎮上有威脅，而礦坑裡又可能藏著莫拉丁的神殿，我便和我的新隊友一同前往井底。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_tavern_1ca7a197.png",
+      src: "/manus-storage/our_phandalin_illustration_tavern_v2_e4a8654f.png",
       alt: "哈爾丁在凡達林酒館與瓦里斯、謝里和帕克初次相遇",
       caption: "在酒館裡，陌生人第一次向我伸出手",
     },
@@ -97,7 +97,7 @@ const sections: Section[] = [
       "我還修不好那座神殿，也沒有足夠的錢購買更多工具或材料。但至少，我可以讓自己的盔甲維持良好，讓它在下一次戰鬥來臨時，繼續替我擋下攻擊。只是擦著擦著，我的眼神總會不自覺地飄向那座小小的神殿。我不知道它還能維持多久，也不知道自己什麼時候才有能力修復它。但我知道，這座神殿不能一直這樣下去。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_shrine_care_56f17780.png",
+      src: "/manus-storage/our_phandalin_illustration_shrine_care_v2_71c82543.png",
       alt: "哈爾丁在凡達林廣場清理鏈甲並注視著由氣運堆成的神殿",
       caption: "我能做的，先是讓自己的盔甲保持鋒利",
     },
