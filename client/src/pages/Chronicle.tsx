@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ChevronDown, Flame, Hammer, ScrollText } from "lucide-react";
-import { Link } from "wouter";
+import { ChevronDown, Flame, Hammer, ScrollText } from "lucide-react";
 import "./Chronicle.css";
 
 type Section = {
@@ -148,7 +147,7 @@ export default function Chronicle() {
     <main className="chronicle-shell">
       <div className="chronicle-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
       <header className="chronicle-topbar">
-        <Link href="/" className="chronicle-back"><ArrowLeft size={15} /><span>團務記錄室</span></Link>
+        <div className="chronicle-back"><ScrollText size={15} /><span>冒險日誌</span></div>
         <p className="chronicle-topbar-title"><Hammer size={14} /> 哈爾丁・鎮爐的編年史</p>
         <span className="chronicle-state">持續書寫中</span>
       </header>
