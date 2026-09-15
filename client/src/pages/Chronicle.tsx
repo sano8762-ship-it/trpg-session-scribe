@@ -9,7 +9,9 @@ type Section = {
   title: string;
   paragraphs: string[];
   pullQuote?: string;
+  pullQuoteAfter?: number;
   vow?: string[];
+  closing?: string;
 };
 
 const sections: Section[] = [
@@ -37,6 +39,7 @@ const sections: Section[] = [
       "凡達林是我們矮人的城鎮，礦坑也是我們留下的東西。既然鎮上有威脅，而礦坑裡又可能藏著莫拉丁的神殿，我便和我的新隊友一同前往井底。",
     ],
     pullQuote: "從我知道他們也在幫助凡達林的那一刻起，他們就是我的隊友。",
+    pullQuoteAfter: 3,
   },
   {
     id: "otyugh",
@@ -97,6 +100,7 @@ const sections: Section[] = [
     ],
     vow: ["為了凡達林。", "為了我們的礦坑。", "也為了那些願意守護這座城鎮的人。"],
     pullQuote: "創造不是為了炫耀，而是為了守護。",
+    closing: "這是我相信的事，也是我接下來要做的事。",
   },
 ];
 
@@ -203,10 +207,16 @@ export default function Chronicle() {
                 <h2 id={`${section.id}-title`}>{section.title}</h2>
               </header>
               <div className="chronicle-prose">
-                {section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                {section.paragraphs.map((paragraph, index) => (
+                  <div key={index}>
+                    <p>{paragraph}</p>
+                    {section.pullQuote && section.pullQuoteAfter === index && <blockquote>{section.pullQuote}</blockquote>}
+                  </div>
+                ))}
               </div>
               {section.vow && <div className="chronicle-vow">{section.vow.map(line => <p key={line}>{line}</p>)}</div>}
-              {section.pullQuote && <blockquote>{section.pullQuote}</blockquote>}
+              {section.pullQuote && section.pullQuoteAfter === undefined && <blockquote>{section.pullQuote}</blockquote>}
+              {section.closing && <p className="chronicle-closing">{section.closing}</p>}
             </section>
           ))}
           <footer className="chronicle-continuation">

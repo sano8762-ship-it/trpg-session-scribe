@@ -84,6 +84,7 @@
 .chronicle-chapter blockquote { color: #6c321d; font-family: 'Noto Serif TC', serif; font-size: clamp(18px, 2.5vw, 22px); line-height: 1.72; text-align: center; margin: 33px 5px 0; padding: 23px 28px; border-top: 1px solid rgba(133, 47, 34, .45); border-bottom: 1px solid rgba(133, 47, 34, .45); font-weight: 700; text-wrap: pretty; }
 .chronicle-vow { text-align: center; color: #5d321e; font-family: 'Noto Serif TC', serif; font-size: 18px; line-height: 1.9; margin: 28px 0 6px; }
 .chronicle-vow p { margin: 0; }
+.chronicle-closing { color: #6c4b30; font-family: 'Noto Serif TC', serif; font-size: 15px; line-height: 1.9; text-align: center; margin: 17px 0 0; }
 .chronicle-continuation { position: relative; z-index: 1; text-align: center; margin: 68px 0 0; padding-top: 28px; border-top: 1px solid rgba(103, 62, 22, .35); color: #79532d; font-family: 'Noto Serif TC', serif; }
 .chronicle-continuation div { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 11px; letter-spacing: .18em; }
 .chronicle-continuation i { width: 34px; height: 1px; background: currentColor; }
