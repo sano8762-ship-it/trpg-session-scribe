@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { BookOpen, ChevronRight, CircleStop, FileAudio, Flame, Headphones, Loader2, LogIn, Mic, Plus, Radio, Sparkles, Square, Upload, Users, WandSparkles } from "lucide-react";
+import { Link } from "wouter";
 
 type Notes = {
   summary?: string;
@@ -193,7 +194,7 @@ export default function Home() {
   }
 
   if (loading && !authWaitExpired) return <div className="min-h-screen bg-[#121110] text-[#eee8da] grid place-items-center"><Loader2 className="animate-spin" /></div>;
-  if (!isAuthenticated) return <main className="min-h-screen bg-[#121110] text-[#eee8da] grid place-items-center p-6"><section className="max-w-lg text-center space-y-6"><div className="mx-auto size-16 rounded-2xl bg-[#d78b38] text-[#1a120b] grid place-items-center shadow-[0_0_50px_rgba(215,139,56,.25)]"><Flame /></div><p className="eyebrow">TRPG SESSION SCRIBE</p><h1 className="font-display text-5xl leading-tight">把每一場冒險<br /><span className="text-[#d78b38]">鍛造成記憶</span></h1><p className="text-[#aaa297] leading-7">錄下團務，結束後再轉錄。讓冒險先發生，讓整理稍後完成。</p><Button onClick={() => startLogin()} className="bg-[#d78b38] text-[#1a120b] hover:bg-[#efaa57] rounded-full px-6"><LogIn className="mr-2 size-4" />登入並開始</Button></section></main>;
+  if (!isAuthenticated) return <main className="min-h-screen bg-[#121110] text-[#eee8da] grid place-items-center p-6"><section className="max-w-lg text-center space-y-6"><div className="mx-auto size-16 rounded-2xl bg-[#d78b38] text-[#1a120b] grid place-items-center shadow-[0_0_50px_rgba(215,139,56,.25)]"><Flame /></div><p className="eyebrow">TRPG SESSION SCRIBE</p><h1 className="font-display text-5xl leading-tight">把每一場冒險<br /><span className="text-[#d78b38]">鍛造成記憶</span></h1><p className="text-[#aaa297] leading-7">錄下團務，結束後再轉錄。讓冒險先發生，讓整理稍後完成。</p><div className="flex flex-col items-center gap-4"><Button onClick={() => startLogin()} className="bg-[#d78b38] text-[#1a120b] hover:bg-[#efaa57] rounded-full px-6"><LogIn className="mr-2 size-4" />登入並開始</Button><Link href="/chronicle" className="text-sm text-[#c9a271] underline decoration-[#d78b38]/45 underline-offset-4 transition-colors hover:text-[#f0cf9d]">查看《我們的凡達林》網頁試作 →</Link></div></section></main>;
 
   return <main className="min-h-screen bg-[#121110] text-[#eee8da] selection:bg-[#d78b38] selection:text-[#1a120b]">
     <header className="h-20 border-b border-white/10 px-5 lg:px-8 flex items-center justify-between"><div className="flex items-center gap-3"><div className="size-9 rounded-xl bg-[#d78b38] text-[#1a120b] grid place-items-center"><Flame className="size-5" /></div><div><p className="font-display text-lg">團務記錄室</p><p className="text-[10px] tracking-[.2em] uppercase text-[#817a70]">Forge the session</p></div></div><div className="flex items-center gap-4 text-xs text-[#817f77]"><span>{user?.name || "冒險者"}</span><button onClick={() => logout()} className="hover:text-[#d78b38] transition-colors">登出</button></div></header>
