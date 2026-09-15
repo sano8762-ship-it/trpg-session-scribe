@@ -33,7 +33,7 @@ const sections: Section[] = [
       "修女告訴我，旁邊的酒館裡有矮人同胞。於是我便朝酒館的方向走去。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_shrine_v3_0b06ec6f.png",
+      src: "/manus-storage/our_phandalin_illustration_shrine_v4_65458db3.png",
       alt: "凡達林中央廣場上由亂石堆成的小型石製神殿與修女",
       caption: "凡達林中央廣場上的石製神殿",
     },
