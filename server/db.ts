@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertSessionNote, InsertUser, sessionNotes, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,31 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function listSessionNotes(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(sessionNotes).where(eq(sessionNotes.userId, userId)).orderBy(desc(sessionNotes.updatedAt));
+}
+
+export async function getSessionNote(id: number, userId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(sessionNotes).where(eq(sessionNotes.id, id)).limit(1);
+  return rows[0]?.userId === userId ? rows[0] : undefined;
+}
+
+export async function createSessionNote(input: InsertSessionNote) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+  const result = await db.insert(sessionNotes).values(input);
+  return getSessionNote(Number(result[0].insertId), input.userId);
+}
+
+export async function updateSessionNote(id: number, userId: number, values: Partial<InsertSessionNote>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+  const existing = await getSessionNote(id, userId);
+  if (!existing) return undefined;
+  await db.update(sessionNotes).set(values).where(eq(sessionNotes.id, id));
+  return getSessionNote(id, userId);
+}
