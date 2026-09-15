@@ -1,0 +1,224 @@
+import { useEffect, useState } from "react";
+import { ArrowLeft, ChevronDown, Flame, Hammer, ScrollText } from "lucide-react";
+import { Link } from "wouter";
+import "./Chronicle.css";
+
+type Section = {
+  id: string;
+  numeral: string;
+  title: string;
+  paragraphs: string[];
+  pullQuote?: string;
+  vow?: string[];
+};
+
+const sections: Section[] = [
+  {
+    id: "arrival",
+    numeral: "一",
+    title: "從柏德之門來到凡達林",
+    paragraphs: [
+      "我從柏德之門來到凡達林。剛到鎮上時，我對這裡幾乎一無所知。來到一個陌生的地方，我首先想找的自然是神殿，或至少是一處能夠向莫拉丁祈禱、詢問消息的地方。",
+      "我在鎮子的中央廣場看見了一座小小的石製神殿。那座神殿看起來像是剛堆起來不久。它不像我熟悉的矮人神殿那樣，有整齊的石柱、厚重的拱頂與精確接合的石磚，反而像是由一堆亂石匆忙堆疊而成，勉強維持著神殿的樣子。",
+      "我注意到其中一塊石頭放得歪歪的。一座神殿的基礎不能歪斜。於是我伸手想把那塊石頭喬正，沒想到才剛碰到它，旁邊的一角便整個塌了下來。",
+      "那聲響引出了屋內的修女。我立刻向她道歉，告訴她我原本只是想把石頭扶正，並沒有破壞神殿的意思。幸好她接受了我的道歉，也原諒了我。",
+      "修女告訴我，旁邊的酒館裡有矮人同胞。於是我便朝酒館的方向走去。",
+    ],
+  },
+  {
+    id: "companions",
+    numeral: "二",
+    title: "在酒館找到同胞",
+    paragraphs: [
+      "才剛走到酒館門口，幾名陌生人便從我身後向我打了招呼。他們把我引進酒館，並介紹我認識裡面的矮人同胞。那時候，他們還不是我的隊友；我只是剛到凡達林的陌生矮人，而他們是一群願意帶我去見同胞、也願意回答我問題的人。",
+      "我向酒館裡的矮人詢問莫拉丁神殿的位置。得到的答案讓我有些意外。凡達林鎮上沒有莫拉丁神殿。他們告訴我，神殿應該在礦坑裡。",
+      "我也從那群陌生人的談話中得知，他們來到凡達林並不只是為了閒逛或尋找報酬。他們正在幫助城鎮清理威脅，接下來也準備前往井底，處理那裡的怪物。",
+      "聽到這裡，我知道我們有著相同的目標。他們願意為凡達林清理威脅，也願意為這座城鎮出力。對我來說，這就已經足夠了。",
+      "凡達林是我們矮人的城鎮，礦坑也是我們留下的東西。既然鎮上有威脅，而礦坑裡又可能藏著莫拉丁的神殿，我便和我的新隊友一同前往井底。",
+    ],
+    pullQuote: "從我知道他們也在幫助凡達林的那一刻起，他們就是我的隊友。",
+  },
+  {
+    id: "otyugh",
+    numeral: "三",
+    title: "井底的奧圖格",
+    paragraphs: [
+      "我們在井底遇到了一隻奧圖格。牠住在污水與髒污之中，以腐物與垃圾為食。牠的外貌稱不上好看，身上也散發著一般人不願靠近的氣味。當時我們並不知道牠究竟想做什麼，雙方便很快發生了衝突。",
+      "我們在衝突中擊倒了奧圖格。然而，事情並沒有因此結束。",
+      "在牠倒下之後，我們發現似乎可以和牠溝通。牠好像聽得懂矮人語，因此我們試著和牠交談。從交談中，我們才知道奧圖格並不是想傷害凡達林，也不是故意要攻擊我們。牠只是想吃東西。",
+      "是我們闖進了牠覓食的地方，干擾了牠原本正在做的事。對牠而言，我們才是突然闖入、打斷牠進食的人。這讓我重新看待眼前這隻生物。",
+      "牠的模樣或許令人不適，牠生活的地方也不是一般人願意靠近的地方，但牠只是用自己的方式活著，也替凡達林處理著其他人不願意碰的污物。我原本以為自己是來清除城鎮的威脅，卻在井底發現，我們也可能只是打擾了另一個居民生活的外來者。",
+    ],
+  },
+  {
+    id: "mine",
+    numeral: "四",
+    title: "崩塌的礦坑",
+    paragraphs: [
+      "在與奧圖格溝通之後，我們繼續查看井底的情況。在井底的北方，我們發現了一處被崩塌岩石掩埋的礦坑。那裡原本似乎有一條通往更深處的道路，只是被落石與泥土封閉了。",
+      "我們合力挖開了崩塌的入口。入口後的通道先往北方延伸，之後又轉向東方。這個方向讓我們提高了警覺，因為從凡達林的位置來看，東北方正是矮人可能留下重要建築的方向。",
+      "奧圖格看見被挖開的洞口後，便爬了進去。牠很快就消失在礦坑深處。我不知道牠是把那裡當成了新的棲身之處，還是在裡面察覺到了什麼，但至少可以確定，牠並沒有離開這片地下通道。",
+      "我們決定先回凡達林休息、補充物資，隔天再回到井底，繼續探索這座重新開啟的礦坑。",
+    ],
+  },
+  {
+    id: "shrine",
+    numeral: "五",
+    title: "神殿與盔甲",
+    paragraphs: [
+      "從井裡出來後，隊友們便去補充物資。我摸了摸自己的口袋，裡面的錢已經所剩不多。看來在再次前往礦坑之前，我沒有太多餘裕可以購買東西。",
+      "於是我回到了中央廣場。我再次看向那座小小的石製神殿。第一次見到它時，我只覺得那是一堆剛被堆起來、結構歪斜的石頭。可是這一次，我看得更加仔細，也終於察覺到那座神殿真正的異樣。那不是普通的石頭。",
+      "那座小小的神殿，是用氣運堆積而成的。每一塊石頭都帶著某種好運，正是那些看不見的力量，將石頭一塊一塊堆疊起來，讓它們勉強維持著神殿的形狀。它看起來簡陋、歪斜，甚至像是隨時都可能倒塌。但那不代表它沒有力量。",
+      "相反地，也許正因為每一塊石頭都承載著不同的好運，它才會以這種方式存在於廣場中央。只是這樣的神殿，並不是我目前能夠修復的東西。我不知道該如何鍛造氣運，也不知道該用什麼材料補足它缺失的部分。所以這一次，我沒有再伸手去碰它。",
+      "我在廣場旁坐了下來，開始清理自己的盔甲。鏈甲上沾著從井底帶出的灰塵與污泥。我用布一片一片擦過那些金屬環，將能擦掉的髒污清理乾淨，再仔細檢查那些已經出現磨損的地方。這是我現在能做的事。",
+      "我還修不好那座神殿，也沒有足夠的錢購買更多工具或材料。但至少，我可以讓自己的盔甲維持良好，讓它在下一次戰鬥來臨時，繼續替我擋下攻擊。只是擦著擦著，我的眼神總會不自覺地飄向那座小小的神殿。我不知道它還能維持多久，也不知道自己什麼時候才有能力修復它。但我知道，這座神殿不能一直這樣下去。",
+    ],
+  },
+  {
+    id: "fortress",
+    numeral: "六",
+    title: "佐祖拉之憩",
+    paragraphs: [
+      "隔天早上，我們在旅館一樓時，從一名女矮人口中得知了一件重要的事。在凡達林的東北方，有一座屬於我們矮人的要塞。她告訴我們，那座要塞叫作：佐祖拉之憩。",
+      "聽見這個名字後，我立刻想起了井底的通道。我們在井底北方挖開了崩塌的礦坑，而入口後的道路先往北，再轉向東方。佐祖拉之憩位於凡達林的東北方，從方向上來看，兩者很可能是在同一個方向。",
+      "我們還不能確定井底的礦坑是否真的通往佐祖拉之憩，也不知道奧圖格爬進去之後，在礦坑深處發現了什麼。但我相信，這兩個地方之間很可能存在某種關聯。",
+      "一個是凡達林井底重新開啟的礦坑。另一個，是凡達林東北方的矮人要塞——佐祖拉之憩。也許它們本來就是同一段歷史的一部分。也許莫拉丁正在把那些被遺忘的道路，重新放回我們面前。",
+    ],
+  },
+  {
+    id: "so-far",
+    numeral: "七",
+    title: "到目前為止",
+    paragraphs: [
+      "我從柏德之門來到凡達林，原本只是想找一座能夠向莫拉丁祈禱的神殿。我沒有找到那座神殿。",
+      "反而先遇到了一座由氣運堆積而成、目前無法修復的小神殿；遇到了一群願意為凡達林清理威脅的人；遇到了一隻能聽懂矮人語、其實只是想吃東西的奧圖格；也發現了一條通往北方、再轉向東方的崩塌礦坑。現在，我又知道了佐祖拉之憩的存在。",
+      "這些事情或許不是巧合。井底的礦坑、矮人的要塞、消失在通道深處的奧圖格，以及凡達林廣場上那座奇怪的神殿，似乎都還有更多事情等著我們查明。",
+      "但至少目前，我知道自己為什麼要留下來。",
+    ],
+    vow: ["為了凡達林。", "為了我們的礦坑。", "也為了那些願意守護這座城鎮的人。"],
+    pullQuote: "創造不是為了炫耀，而是為了守護。",
+  },
+];
+
+export default function Chronicle() {
+  const [activeId, setActiveId] = useState(sections[0].id);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    document.title = "《我們的凡達林》｜哈爾丁・鎮爐";
+    const updateProgress = () => {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(height > 0 ? Math.min(100, Math.max(0, (window.scrollY / height) * 100)) : 0);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveId(visible.target.id);
+      },
+      { rootMargin: "-28% 0px -58% 0px", threshold: [0.01, 0.3, 0.6] },
+    );
+    sections.forEach(section => {
+      const element = document.getElementById(section.id);
+      if (element) observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const goTo = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 88, behavior: "smooth" });
+  };
+
+  return (
+    <main className="chronicle-shell">
+      <div className="chronicle-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
+      <header className="chronicle-topbar">
+        <Link href="/" className="chronicle-back"><ArrowLeft size={15} /><span>團務記錄室</span></Link>
+        <p className="chronicle-topbar-title"><Hammer size={14} /> 哈爾丁・鎮爐的編年史</p>
+        <span className="chronicle-state">持續書寫中</span>
+      </header>
+
+      <section className="chronicle-hero" aria-labelledby="chronicle-title">
+        <div className="chronicle-hero-frame">
+          <div className="chronicle-cover" aria-hidden="true">
+            <img src="/manus-storage/our_phandalin_journal_cover_a_eadfdee7.png" alt="" />
+          </div>
+          <div className="chronicle-hero-copy">
+            <p className="chronicle-kicker"><span /> 哈爾丁・鎮爐的冒險手稿 <span /></p>
+            <h1 id="chronicle-title">我們的<br /><em>凡達林</em></h1>
+            <div className="chronicle-rule" aria-hidden="true"><i /><Flame size={17} /><i /></div>
+            <p className="chronicle-deck">一名矮人牧師從柏德之門抵達凡達林後，記下的第一頁見聞。</p>
+            <div className="chronicle-meta">
+              <span>開篇</span><b>／</b><span>莫拉丁的信徒</span><b>／</b><span>凡達林邊境</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav className="chronicle-mobile-nav" aria-label="章節導覽">
+        <label htmlFor="chapter-select">章節</label>
+        <div>
+          <select id="chapter-select" value={activeId} onChange={event => goTo(event.target.value)}>
+            {sections.map(section => <option key={section.id} value={section.id}>第{section.numeral}章・{section.title}</option>)}
+          </select>
+          <ChevronDown size={16} aria-hidden="true" />
+        </div>
+      </nav>
+
+      <div className="chronicle-layout">
+        <aside className="chronicle-toc" aria-label="章節導覽">
+          <div className="chronicle-toc-head"><ScrollText size={17} /><span>目錄</span></div>
+          <ol>
+            {sections.map(section => (
+              <li key={section.id} className={activeId === section.id ? "is-active" : ""}>
+                <a href={`#${section.id}`} onClick={event => { event.preventDefault(); goTo(section.id); }}>
+                  <b>{section.numeral}</b><span>{section.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div className="chronicle-toc-foot"><i /> 故事尚未寫完</div>
+        </aside>
+
+        <article className="chronicle-paper" aria-label="《我們的凡達林》故事正文">
+          <div className="chronicle-paper-top">
+            <span>卷一・凡達林開篇</span>
+            <span aria-hidden="true">✦</span>
+          </div>
+          {sections.map(section => (
+            <section className="chronicle-chapter" id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
+              <header className="chronicle-chapter-head">
+                <span>第 {section.numeral} 章</span>
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+              </header>
+              <div className="chronicle-prose">
+                {section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              </div>
+              {section.vow && <div className="chronicle-vow">{section.vow.map(line => <p key={line}>{line}</p>)}</div>}
+              {section.pullQuote && <blockquote>{section.pullQuote}</blockquote>}
+            </section>
+          ))}
+          <footer className="chronicle-continuation">
+            <div><span>第八章尚未落筆</span><i /></div>
+            <p>《我們的凡達林》仍在持續書寫。</p>
+          </footer>
+        </article>
+      </div>
+
+      <footer className="chronicle-footer">
+        <span>哈爾丁・鎮爐</span><i /><span>《我們的凡達林》</span><i /><span>持續書寫中</span>
+      </footer>
+    </main>
+  );
+}
