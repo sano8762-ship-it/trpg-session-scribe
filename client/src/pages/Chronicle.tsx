@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, Flame, Hammer, ScrollText } from "lucide-react";
+import { ChevronDown, Flame, Hammer, Maximize2, ScrollText, X } from "lucide-react";
 import "./Chronicle.css";
 
 type Section = {
@@ -12,6 +12,12 @@ type Section = {
   pullQuoteAfter?: number;
   vow?: string[];
   closing?: string;
+};
+
+type LightboxImage = {
+  src: string;
+  alt: string;
+  caption?: string;
 };
 
 const sections: Section[] = [
@@ -132,6 +138,7 @@ const sections: Section[] = [
 export default function Chronicle() {
   const [activeId, setActiveId] = useState(sections[0].id);
   const [progress, setProgress] = useState(0);
+  const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
 
   useEffect(() => {
     document.title = "《我們的凡達林》｜哈爾丁・鎮爐";
@@ -163,6 +170,20 @@ export default function Chronicle() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightboxImage(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [lightboxImage]);
+
   const goTo = (id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
@@ -180,8 +201,16 @@ export default function Chronicle() {
 
       <section className="chronicle-hero" aria-labelledby="chronicle-title">
         <div className="chronicle-hero-frame">
-          <div className="chronicle-cover" aria-hidden="true">
-            <img src="/manus-storage/our_phandalin_journal_cover_a_eadfdee7.png" alt="" />
+          <div className="chronicle-cover">
+            <button
+              type="button"
+              className="chronicle-image-button chronicle-cover-button"
+              onClick={() => setLightboxImage({ src: "/manus-storage/our_phandalin_journal_cover_a_eadfdee7.png", alt: "《我們的凡達林》冒險日誌封面", caption: "《我們的凡達林》冒險日誌封面" })}
+              aria-label="放大冒險日誌封面"
+            >
+              <img src="/manus-storage/our_phandalin_journal_cover_a_eadfdee7.png" alt="《我們的凡達林》冒險日誌封面" />
+              <span className="chronicle-image-hint" aria-hidden="true"><Maximize2 size={14} /> 點擊放大</span>
+            </button>
           </div>
           <div className="chronicle-hero-copy">
             <p className="chronicle-kicker"><span /> 哈爾丁・鎮爐的冒險手稿 <span /></p>
@@ -244,7 +273,15 @@ export default function Chronicle() {
               {section.closing && <p className="chronicle-closing">{section.closing}</p>}
               {section.illustration && (
                 <figure className="chronicle-illustration">
-                  <img src={section.illustration.src} alt={section.illustration.alt} loading="lazy" decoding="async" />
+                  <button
+                    type="button"
+                    className="chronicle-image-button chronicle-illustration-button"
+                    onClick={() => setLightboxImage(section.illustration ?? null)}
+                    aria-label={`放大插圖：${section.illustration.caption}`}
+                  >
+                    <img src={section.illustration.src} alt={section.illustration.alt} loading="lazy" decoding="async" />
+                    <span className="chronicle-image-hint" aria-hidden="true"><Maximize2 size={14} /> 點擊放大</span>
+                  </button>
                   <figcaption>{section.illustration.caption}</figcaption>
                 </figure>
               )}
@@ -256,6 +293,18 @@ export default function Chronicle() {
           </footer>
         </article>
       </div>
+
+      {lightboxImage && (
+        <div className="chronicle-lightbox" role="dialog" aria-modal="true" aria-label="放大檢視插圖" onMouseDown={() => setLightboxImage(null)}>
+          <div className="chronicle-lightbox-panel" onMouseDown={event => event.stopPropagation()}>
+            <button type="button" className="chronicle-lightbox-close" onClick={() => setLightboxImage(null)} aria-label="關閉放大檢視">
+              <X size={22} />
+            </button>
+            <img src={lightboxImage.src} alt={lightboxImage.alt} />
+            {lightboxImage.caption && <p>{lightboxImage.caption}</p>}
+          </div>
+        </div>
+      )}
 
       <footer className="chronicle-footer">
         <span>哈爾丁・鎮爐</span><i /><span>《我們的凡達林》</span><i /><span>持續書寫中</span>
