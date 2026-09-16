@@ -36,7 +36,7 @@ const sections: Section[] = [
       "修女告訴我，旁邊的酒館裡有矮人同胞。於是我便朝酒館的方向走去。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_shrine_v7_6c6de42a.png",
+      src: "/manus-storage/our_phandalin_illustration_shrine_fixedhammer_a84e21e2.png",
       alt: "凡達林中央廣場上由亂石堆成的小型石製神殿與修女",
       caption: "凡達林中央廣場上的石製神殿",
     },
@@ -55,12 +55,12 @@ const sections: Section[] = [
     ],
     illustrations: [
       {
-        src: "/manus-storage/our_phandalin_illustration_tavern_v5_79ef6441.png",
+        src: "/manus-storage/our_phandalin_illustration_tavern_fixedhammer_a9745d56.png",
         alt: "哈爾丁在凡達林酒館與瓦里斯、謝里和帕克初次相遇",
         caption: "在酒館裡，陌生人第一次向我伸出手",
       },
       {
-        src: "/manus-storage/our_phandalin_illustration_divine_shield_v4_c2476086.png",
+        src: "/manus-storage/our_phandalin_illustration_divine_shield_fixedhammer_c8e1d1b7.png",
         alt: "哈爾丁在旅店高舉發出神聖光芒的盾牌，宣告這是摩拉丁給予的指引",
         caption: "這是摩拉丁給我們的指引",
       },
@@ -80,7 +80,7 @@ const sections: Section[] = [
       "牠的模樣或許令人不適，牠生活的地方也不是一般人願意靠近的地方，但牠只是用自己的方式活著，也替凡達林處理著其他人不願意碰的污物。我原本以為自己是來清除城鎮的威脅，卻在井底發現，我們也可能只是打擾了另一個居民生活的外來者。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_otyugh_v6_4c35d11b.png",
+      src: "/manus-storage/our_phandalin_illustration_otyugh_fixedhammer_2a23a009.png",
       alt: "四名冒險者在凡達林井底面對奧圖格",
       caption: "井底的奧圖格：一場起於誤會的衝突",
     },
@@ -96,7 +96,7 @@ const sections: Section[] = [
       "我們決定先回凡達林休息、補充物資，隔天再回到井底，繼續探索這座重新開啟的礦坑。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_mine_v5_e7d1c227.png",
+      src: "/manus-storage/our_phandalin_illustration_mine_fixedhammer_bedb91de.png",
       alt: "奧圖格爬進四名冒險者挖開的崩塌礦坑通道",
       caption: "崩塌的礦坑重新露出通往東方的道路",
     },
@@ -114,7 +114,7 @@ const sections: Section[] = [
       "我還修不好那座神殿，也沒有足夠的錢購買更多工具或材料。但至少，我可以讓自己的盔甲維持良好，讓它在下一次戰鬥來臨時，繼續替我擋下攻擊。只是擦著擦著，我的眼神總會不自覺地飄向那座小小的神殿。我不知道它還能維持多久，也不知道自己什麼時候才有能力修復它。但我知道，這座神殿不能一直這樣下去。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_shrine_care_v6_5f64ed77.png",
+      src: "/manus-storage/our_phandalin_illustration_shrine_care_fixedhammer_1510a84b.png",
       alt: "哈爾丁在凡達林廣場清理鏈甲並注視著由氣運堆成的神殿",
       caption: "我能做的，先是讓自己的盔甲保持鋒利",
     },
