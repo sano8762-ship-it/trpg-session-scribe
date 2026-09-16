@@ -103,7 +103,7 @@ const sections: Section[] = [
       "我還修不好那座神殿，也沒有足夠的錢購買更多工具或材料。但至少，我可以讓自己的盔甲維持良好，讓它在下一次戰鬥來臨時，繼續替我擋下攻擊。只是擦著擦著，我的眼神總會不自覺地飄向那座小小的神殿。我不知道它還能維持多久，也不知道自己什麼時候才有能力修復它。但我知道，這座神殿不能一直這樣下去。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_shrine_care_v2_71c82543.png",
+      src: "/manus-storage/our_phandalin_illustration_shrine_care_v3_75027130.png",
       alt: "哈爾丁在凡達林廣場清理鏈甲並注視著由氣運堆成的神殿",
       caption: "我能做的，先是讓自己的盔甲保持鋒利",
     },
