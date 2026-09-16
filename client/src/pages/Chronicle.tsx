@@ -36,7 +36,7 @@ const sections: Section[] = [
       "修女告訴我，旁邊的酒館裡有矮人同胞。於是我便朝酒館的方向走去。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_shrine_v4_65458db3.png",
+      src: "/manus-storage/our_phandalin_illustration_shrine_v5_ee966029.png",
       alt: "凡達林中央廣場上由亂石堆成的小型石製神殿與修女",
       caption: "凡達林中央廣場上的石製神殿",
     },
@@ -55,7 +55,7 @@ const sections: Section[] = [
     ],
     illustrations: [
       {
-        src: "/manus-storage/our_phandalin_illustration_tavern_v2_e4a8654f.png",
+        src: "/manus-storage/our_phandalin_illustration_tavern_v3_61769c61.png",
         alt: "哈爾丁在凡達林酒館與瓦里斯、謝里和帕克初次相遇",
         caption: "在酒館裡，陌生人第一次向我伸出手",
       },
@@ -80,7 +80,7 @@ const sections: Section[] = [
       "牠的模樣或許令人不適，牠生活的地方也不是一般人願意靠近的地方，但牠只是用自己的方式活著，也替凡達林處理著其他人不願意碰的污物。我原本以為自己是來清除城鎮的威脅，卻在井底發現，我們也可能只是打擾了另一個居民生活的外來者。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_otyugh_62859012.png",
+      src: "/manus-storage/our_phandalin_illustration_otyugh_v4_8cae96c9.png",
       alt: "四名冒險者在凡達林井底面對奧圖格",
       caption: "井底的奧圖格：一場起於誤會的衝突",
     },
@@ -96,7 +96,7 @@ const sections: Section[] = [
       "我們決定先回凡達林休息、補充物資，隔天再回到井底，繼續探索這座重新開啟的礦坑。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_mine_v2_236604c6.png",
+      src: "/manus-storage/our_phandalin_illustration_mine_v3_3f7d58a7.png",
       alt: "奧圖格爬進四名冒險者挖開的崩塌礦坑通道",
       caption: "崩塌的礦坑重新露出通往東方的道路",
     },
@@ -114,7 +114,7 @@ const sections: Section[] = [
       "我還修不好那座神殿，也沒有足夠的錢購買更多工具或材料。但至少，我可以讓自己的盔甲維持良好，讓它在下一次戰鬥來臨時，繼續替我擋下攻擊。只是擦著擦著，我的眼神總會不自覺地飄向那座小小的神殿。我不知道它還能維持多久，也不知道自己什麼時候才有能力修復它。但我知道，這座神殿不能一直這樣下去。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_illustration_shrine_care_v3_75027130.png",
+      src: "/manus-storage/our_phandalin_illustration_shrine_care_v4_633636e7.png",
       alt: "哈爾丁在凡達林廣場清理鏈甲並注視著由氣運堆成的神殿",
       caption: "我能做的，先是讓自己的盔甲保持鋒利",
     },
