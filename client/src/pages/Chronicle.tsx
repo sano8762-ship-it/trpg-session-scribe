@@ -364,7 +364,7 @@ export default function Chronicle() {
             <header className="chronicle-team-head">
               <div>
                 <p>冒險小隊・凡達林開篇</p>
-                <h2 id="team-panel-title">與我並肩的人</h2>
+                <h2 id="team-panel-title">我們的一員</h2>
               </div>
               <button type="button" className="chronicle-team-close" onClick={() => setTeamOpen(false)} aria-label="關閉隊伍成員面板">
                 <X size={20} />
