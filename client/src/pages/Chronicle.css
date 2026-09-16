@@ -124,7 +124,11 @@
 .chronicle-npc-panel { width: min(560px, 94vw); height: 100%; overflow-y: auto; padding: 34px 30px 42px; color: #f1e4c8; background: linear-gradient(160deg, #2a1c19 0%, #171311 100%); border-left: 1px solid rgba(202, 117, 88, .5); box-shadow: -24px 0 70px rgba(0, 0, 0, .42); animation: chronicle-team-slide-in 260ms var(--ease-out, ease-out) both; }
 .chronicle-npc-list { display: grid; gap: 14px; padding-top: 24px; }
 .chronicle-npc-card { display: grid; grid-template-columns: 43px 1fr; gap: 14px; padding: 17px 16px; background: rgba(232, 216, 183, .07); border: 1px solid rgba(202, 117, 88, .28); box-shadow: 0 12px 24px rgba(0, 0, 0, .18); }
+.chronicle-npc-image-button { display: block; width: 43px; height: 43px; padding: 0; background: transparent; border: 0; border-radius: 50%; cursor: zoom-in; }
 .chronicle-npc-image { display: block; width: 43px; height: 43px; object-fit: cover; object-position: center; border: 1px solid rgba(202, 117, 88, .54); border-radius: 50%; filter: saturate(.86) sepia(.05); }
+.chronicle-npc-image-button:hover .chronicle-npc-image { border-color: var(--copper-light); filter: saturate(1) sepia(.05); transform: scale(1.06); }
+.chronicle-npc-image-button:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
+.chronicle-npc-image-button .chronicle-npc-image { transition: border-color 160ms var(--ease-out, ease-out), filter 160ms var(--ease-out, ease-out), transform 160ms var(--ease-out, ease-out); }
 .chronicle-npc-mark { display: grid; width: 38px; height: 38px; place-items: center; color: #d08c68; border: 1px solid rgba(202, 117, 88, .54); border-radius: 50%; }
 .chronicle-npc-card h3 { margin: 0 0 7px; color: #f6e6c4; font-family: 'Noto Serif TC', serif; font-size: 17px; letter-spacing: .04em; }
 .chronicle-npc-card > div:last-child > p:not(.chronicle-member-meta) { margin: 0; color: rgba(241, 228, 200, .72); font-family: 'Noto Serif TC', serif; font-size: 12px; line-height: 1.75; }

@@ -445,7 +445,14 @@ export default function Chronicle() {
               {storyCharacters.map(character => (
                 <article className="chronicle-npc-card" key={character.name}>
                   {character.image ? (
-                    <img className="chronicle-npc-image" src={character.image} alt={character.alt ?? character.name} />
+                    <button
+                      type="button"
+                      className="chronicle-npc-image-button"
+                      onClick={() => setLightboxImage({ src: character.image!, alt: character.alt ?? character.name, caption: character.name })}
+                      aria-label={`查看${character.name}大圖`}
+                    >
+                      <img className="chronicle-npc-image" src={character.image} alt={character.alt ?? character.name} />
+                    </button>
                   ) : (
                     <div className="chronicle-npc-mark" aria-hidden="true"><ContactRound size={19} /></div>
                   )}
