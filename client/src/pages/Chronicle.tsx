@@ -137,7 +137,7 @@ const sections: Section[] = [
     ],
     illustrations: [
       {
-        src: "/manus-storage/our_phandalin_tavern_syeri_v2_623d58e3.png",
+        src: "/manus-storage/our_phandalin_tavern_syeri_handshake_v3_88291186.png",
         alt: "哈爾丁在凡達林酒館與瓦里斯、謝里和帕克初次相遇",
         caption: "在酒館裡，陌生人第一次向我伸出手",
       },
