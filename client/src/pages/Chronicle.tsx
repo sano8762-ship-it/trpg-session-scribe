@@ -2,12 +2,15 @@ import { useEffect, useState } from "react";
 import { ChevronDown, Flame, Hammer, Maximize2, ScrollText, X } from "lucide-react";
 import "./Chronicle.css";
 
+type Illustration = { src: string; alt: string; caption: string };
+
 type Section = {
   id: string;
   numeral: string;
   title: string;
   paragraphs: string[];
-  illustration?: { src: string; alt: string; caption: string };
+  illustration?: Illustration;
+  illustrations?: Illustration[];
   pullQuote?: string;
   pullQuoteAfter?: number;
   vow?: string[];
@@ -45,16 +48,23 @@ const sections: Section[] = [
     paragraphs: [
       "才剛走到酒館門口，幾名陌生人便從我身後向我打了招呼。他們把我引進酒館，並介紹我認識裡面的矮人同胞。那時候，他們還不是我的隊友；我只是剛到凡達林的陌生矮人，而他們是一群願意帶我去見同胞、也願意回答我問題的人。",
       "我向酒館裡的矮人詢問摩拉丁神殿的位置。得到的答案讓我有些意外。凡達林鎮上沒有摩拉丁神殿。他們告訴我，神殿應該在礦坑裡。",
-      "就在我聽見這句話的時候，背在身旁的盾牌忽然透出一縷神聖的光芒。那光芒並不刺眼，卻像是從盾牌深處被喚醒，沿著摩拉丁的聖徽一閃而過，隨即恢復平靜。我不知道那是否真的是神蹟，但這個徵兆讓我想起了曾經得到的神諭——摩拉丁似乎正在把我引向某個尚未完成的答案。若神殿真的位於礦坑之中，那麼這道光芒，也許就是祂給我的方向。",
+      "就在我聽見這句話的時候，背在身旁的盾牌忽然透出一縷神聖的光芒。那光芒並不刺眼，卻像是從盾牌深處被喚醒，沿著摩拉丁的聖徽一閃而過，隨即恢復平靜。我不知道那是否真的是神蹟，但這個徵兆讓我想起了曾經得到的神諭——摩拉丁似乎正在把我引向某個尚未完成的答案。若神殿真的位於礦坑之中，那麼這道光芒，也許就是祂給我的方向。那一刻，我忍不住高舉盾牌，大喊：「這是摩拉丁給我們的指引！」",
       "我也從那群陌生人的談話中得知，他們來到凡達林並不只是為了閒逛或尋找報酬。他們正在幫助城鎮清理威脅，接下來也準備前往井底，處理那裡的怪物。",
       "聽到這裡，我知道我們有著相同的目標。他們願意為凡達林清理威脅，也願意為這座城鎮出力。對我來說，這就已經足夠了。",
       "凡達林是我們矮人的城鎮，礦坑也是我們留下的東西。既然鎮上有威脅，而礦坑裡又可能藏著摩拉丁的神殿，我便和我的新隊友一同前往井底。",
     ],
-    illustration: {
-      src: "/manus-storage/our_phandalin_illustration_tavern_v2_e4a8654f.png",
-      alt: "哈爾丁在凡達林酒館與瓦里斯、謝里和帕克初次相遇",
-      caption: "在酒館裡，陌生人第一次向我伸出手",
-    },
+    illustrations: [
+      {
+        src: "/manus-storage/our_phandalin_illustration_tavern_v2_e4a8654f.png",
+        alt: "哈爾丁在凡達林酒館與瓦里斯、謝里和帕克初次相遇",
+        caption: "在酒館裡，陌生人第一次向我伸出手",
+      },
+      {
+        src: "/manus-storage/our_phandalin_illustration_divine_shield_eb804969.png",
+        alt: "哈爾丁在旅店高舉發出神聖光芒的盾牌，宣告這是摩拉丁給予的指引",
+        caption: "這是摩拉丁給我們的指引",
+      },
+    ],
     pullQuote: "從我知道他們也在幫助凡達林的那一刻起，他們就是我的隊友。",
     pullQuoteAfter: 3,
   },
@@ -272,20 +282,20 @@ export default function Chronicle() {
               {section.vow && <div className="chronicle-vow">{section.vow.map(line => <p key={line}>{line}</p>)}</div>}
               {section.pullQuote && section.pullQuoteAfter === undefined && <blockquote>{section.pullQuote}</blockquote>}
               {section.closing && <p className="chronicle-closing">{section.closing}</p>}
-              {section.illustration && (
-                <figure className="chronicle-illustration">
+              {[...(section.illustrations ?? []), ...(section.illustration ? [section.illustration] : [])].map(illustration => (
+                <figure className="chronicle-illustration" key={illustration.src}>
                   <button
                     type="button"
                     className="chronicle-image-button chronicle-illustration-button"
-                    onClick={() => setLightboxImage(section.illustration ?? null)}
-                    aria-label={`放大插圖：${section.illustration.caption}`}
+                    onClick={() => setLightboxImage(illustration)}
+                    aria-label={`放大插圖：${illustration.caption}`}
                   >
-                    <img src={section.illustration.src} alt={section.illustration.alt} loading="lazy" decoding="async" />
+                    <img src={illustration.src} alt={illustration.alt} loading="lazy" decoding="async" />
                     <span className="chronicle-image-hint" aria-hidden="true"><Maximize2 size={14} /> 點擊放大</span>
                   </button>
-                  <figcaption>{section.illustration.caption}</figcaption>
+                  <figcaption>{illustration.caption}</figcaption>
                 </figure>
-              )}
+              ))}
             </section>
           ))}
           <footer className="chronicle-continuation">
