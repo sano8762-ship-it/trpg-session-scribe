@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, Flame, Hammer, Maximize2, ScrollText, Users, X } from "lucide-react";
+import { ChevronDown, ContactRound, Flame, Hammer, Maximize2, ScrollText, Users, X } from "lucide-react";
 import "./Chronicle.css";
 
 type Illustration = { src: string; alt: string; caption: string };
@@ -30,6 +30,13 @@ type PartyMember = {
   detail: string;
   image: string;
   alt: string;
+};
+
+type StoryCharacter = {
+  name: string;
+  role: string;
+  detail: string;
+  tag: string;
 };
 
 const partyMembers: PartyMember[] = [
@@ -64,6 +71,33 @@ const partyMembers: PartyMember[] = [
     detail: "把意志化為力量，站在隊伍最前方。",
     image: "/manus-storage/park_character_reference_c27f0a8f.png",
     alt: "帕克，紅髮綠膚並穿著紅黑鎧甲的半獸人心靈戰士",
+  },
+];
+
+const storyCharacters: StoryCharacter[] = [
+  {
+    name: "奧圖格",
+    role: "井底居民・特別人物",
+    detail: "牠替凡達林處理著其他人不願碰的污物，也許已經把礦坑當成新的棲身之處。",
+    tag: "凡達林的污物清理者",
+  },
+  {
+    name: "幸運石神殿的修女",
+    role: "中央廣場・石製神殿",
+    detail: "在神殿一角被碰塌後出來查看，接受了哈爾丁的道歉，並告訴他酒館裡有矮人同胞。",
+    tag: "尚未得知姓名",
+  },
+  {
+    name: "旅店裡的女矮人",
+    role: "凡達林旅店一樓",
+    detail: "她帶來了重要消息：凡達林東北方有一座矮人要塞，名為「佐祖拉之憩」。",
+    tag: "重要線索提供者",
+  },
+  {
+    name: "酒館裡的矮人同胞",
+    role: "凡達林酒館",
+    detail: "他們告訴哈爾丁，鎮上沒有摩拉丁神殿，而神殿或許位於礦坑之中。",
+    tag: "凡達林的同胞",
   },
 ];
 
@@ -195,6 +229,7 @@ export default function Chronicle() {
   const [progress, setProgress] = useState(0);
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
   const [teamOpen, setTeamOpen] = useState(false);
+  const [npcOpen, setNpcOpen] = useState(false);
 
   useEffect(() => {
     document.title = "《我們的凡達林》｜哈爾丁・鎮爐";
@@ -227,12 +262,13 @@ export default function Chronicle() {
   }, []);
 
   useEffect(() => {
-    if (!lightboxImage && !teamOpen) return;
+    if (!lightboxImage && !teamOpen && !npcOpen) return;
     const previousOverflow = document.body.style.overflow;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setLightboxImage(null);
         setTeamOpen(false);
+        setNpcOpen(false);
       }
     };
     document.body.style.overflow = "hidden";
@@ -241,7 +277,7 @@ export default function Chronicle() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [lightboxImage, teamOpen]);
+  }, [lightboxImage, teamOpen, npcOpen]);
 
   const goTo = (id: string) => {
     const target = document.getElementById(id);
@@ -257,8 +293,11 @@ export default function Chronicle() {
         <p className="chronicle-topbar-title"><Hammer size={14} /> 哈爾丁・鎮爐的編年史</p>
         <div className="chronicle-topbar-actions">
           <span className="chronicle-state">持續書寫中</span>
-          <button type="button" className="chronicle-team-trigger" onClick={() => setTeamOpen(true)}>
+          <button type="button" className="chronicle-team-trigger" onClick={() => { setNpcOpen(false); setTeamOpen(true); }}>
             <Users size={14} /> <span>隊伍成員</span>
+          </button>
+          <button type="button" className="chronicle-npc-trigger" onClick={() => { setTeamOpen(false); setNpcOpen(true); }}>
+            <ContactRound size={14} /> <span>故事人物</span>
           </button>
         </div>
       </header>
@@ -378,6 +417,35 @@ export default function Chronicle() {
                     <p className="chronicle-member-meta">{member.ancestry} ／ {member.className}</p>
                     <h3>{member.name}</h3>
                     <p>{member.detail}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {npcOpen && (
+        <div className="chronicle-npc-overlay" role="dialog" aria-modal="true" aria-labelledby="npc-panel-title" onMouseDown={() => setNpcOpen(false)}>
+          <section className="chronicle-npc-panel" onMouseDown={event => event.stopPropagation()}>
+            <header className="chronicle-team-head">
+              <div>
+                <p>凡達林的故事人物</p>
+                <h2 id="npc-panel-title">我們遇見的人</h2>
+              </div>
+              <button type="button" className="chronicle-team-close" onClick={() => setNpcOpen(false)} aria-label="關閉故事人物面板">
+                <X size={20} />
+              </button>
+            </header>
+            <div className="chronicle-npc-list">
+              {storyCharacters.map(character => (
+                <article className="chronicle-npc-card" key={character.name}>
+                  <div className="chronicle-npc-mark" aria-hidden="true"><ContactRound size={19} /></div>
+                  <div>
+                    <p className="chronicle-member-meta">{character.role}</p>
+                    <h3>{character.name}</h3>
+                    <p>{character.detail}</p>
+                    <span className="chronicle-npc-tag">{character.tag}</span>
                   </div>
                 </article>
               ))}
