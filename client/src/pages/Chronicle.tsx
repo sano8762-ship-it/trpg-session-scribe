@@ -60,7 +60,7 @@ const sections: Section[] = [
         caption: "在酒館裡，陌生人第一次向我伸出手",
       },
       {
-        src: "/manus-storage/our_phandalin_illustration_divine_shield_eb804969.png",
+        src: "/manus-storage/our_phandalin_illustration_divine_shield_v2_f603d78a.png",
         alt: "哈爾丁在旅店高舉發出神聖光芒的盾牌，宣告這是摩拉丁給予的指引",
         caption: "這是摩拉丁給我們的指引",
       },
