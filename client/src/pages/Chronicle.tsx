@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, Flame, Hammer, Maximize2, ScrollText, X } from "lucide-react";
+import { ChevronDown, Flame, Hammer, Maximize2, ScrollText, Users, X } from "lucide-react";
 import "./Chronicle.css";
 
 type Illustration = { src: string; alt: string; caption: string };
@@ -22,6 +22,50 @@ type LightboxImage = {
   alt: string;
   caption?: string;
 };
+
+type PartyMember = {
+  name: string;
+  ancestry: string;
+  className: string;
+  detail: string;
+  image: string;
+  alt: string;
+};
+
+const partyMembers: PartyMember[] = [
+  {
+    name: "哈爾丁・鎮爐",
+    ancestry: "矮人",
+    className: "牧師・生命領域",
+    detail: "為了凡達林與我們的礦坑而留下。",
+    image: "/manus-storage/pasted_file_hjcLGu_image_c4236837.png",
+    alt: "哈爾丁・鎮爐，穿著鏈甲並持有鳶型盾牌的矮人牧師",
+  },
+  {
+    name: "瓦里斯",
+    ancestry: "高等精靈",
+    className: "獵人遊俠",
+    detail: "沉默而敏銳的森林追蹤者。",
+    image: "/manus-storage/varis_character_reference_7caa19fa.png",
+    alt: "瓦里斯，身披綠色斗篷並持長弓的高等精靈遊俠",
+  },
+  {
+    name: "謝里・Syeri",
+    ancestry: "高等精靈",
+    className: "知識吟遊詩人",
+    detail: "以歌謠、故事與見聞保存世界的記憶。",
+    image: "/manus-storage/syeri_character_reference_v2_f74ede00.png",
+    alt: "謝里，抱著魯特琴的高等精靈知識吟遊詩人",
+  },
+  {
+    name: "帕克・Park",
+    ancestry: "半獸人",
+    className: "心靈戰士",
+    detail: "把意志化為力量，站在隊伍最前方。",
+    image: "/manus-storage/park_character_reference_c27f0a8f.png",
+    alt: "帕克，紅髮綠膚並穿著紅黑鎧甲的半獸人心靈戰士",
+  },
+];
 
 const sections: Section[] = [
   {
@@ -150,6 +194,7 @@ export default function Chronicle() {
   const [activeId, setActiveId] = useState(sections[0].id);
   const [progress, setProgress] = useState(0);
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
+  const [teamOpen, setTeamOpen] = useState(false);
 
   useEffect(() => {
     document.title = "《我們的凡達林》｜哈爾丁・鎮爐";
@@ -182,10 +227,13 @@ export default function Chronicle() {
   }, []);
 
   useEffect(() => {
-    if (!lightboxImage) return;
+    if (!lightboxImage && !teamOpen) return;
     const previousOverflow = document.body.style.overflow;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setLightboxImage(null);
+      if (event.key === "Escape") {
+        setLightboxImage(null);
+        setTeamOpen(false);
+      }
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
@@ -193,7 +241,7 @@ export default function Chronicle() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [lightboxImage]);
+  }, [lightboxImage, teamOpen]);
 
   const goTo = (id: string) => {
     const target = document.getElementById(id);
@@ -207,7 +255,12 @@ export default function Chronicle() {
       <header className="chronicle-topbar">
         <div className="chronicle-back"><ScrollText size={15} /><span>冒險日誌</span></div>
         <p className="chronicle-topbar-title"><Hammer size={14} /> 哈爾丁・鎮爐的編年史</p>
-        <span className="chronicle-state">持續書寫中</span>
+        <div className="chronicle-topbar-actions">
+          <span className="chronicle-state">持續書寫中</span>
+          <button type="button" className="chronicle-team-trigger" onClick={() => setTeamOpen(true)}>
+            <Users size={14} /> <span>隊伍成員</span>
+          </button>
+        </div>
       </header>
 
       <section className="chronicle-hero" aria-labelledby="chronicle-title">
@@ -304,6 +357,34 @@ export default function Chronicle() {
           </footer>
         </article>
       </div>
+
+      {teamOpen && (
+        <div className="chronicle-team-overlay" role="dialog" aria-modal="true" aria-labelledby="team-panel-title" onMouseDown={() => setTeamOpen(false)}>
+          <section className="chronicle-team-panel" onMouseDown={event => event.stopPropagation()}>
+            <header className="chronicle-team-head">
+              <div>
+                <p>冒險小隊・凡達林開篇</p>
+                <h2 id="team-panel-title">與我並肩的人</h2>
+              </div>
+              <button type="button" className="chronicle-team-close" onClick={() => setTeamOpen(false)} aria-label="關閉隊伍成員面板">
+                <X size={20} />
+              </button>
+            </header>
+            <div className="chronicle-team-grid">
+              {partyMembers.map(member => (
+                <article className="chronicle-member-card" key={member.name}>
+                  <img src={member.image} alt={member.alt} />
+                  <div className="chronicle-member-copy">
+                    <p className="chronicle-member-meta">{member.ancestry} ／ {member.className}</p>
+                    <h3>{member.name}</h3>
+                    <p>{member.detail}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
 
       {lightboxImage && (
         <div className="chronicle-lightbox" role="dialog" aria-modal="true" aria-label="放大檢視插圖" onMouseDown={() => setLightboxImage(null)}>

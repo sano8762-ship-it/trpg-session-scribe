@@ -37,7 +37,11 @@
 .chronicle-back:hover { color: var(--copper-light); }
 .chronicle-topbar-title { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: rgba(241, 228, 200, .72); font-family: 'Noto Serif TC', serif; letter-spacing: .1em; white-space: nowrap; }
 .chronicle-topbar-title svg { color: var(--copper); }
-.chronicle-state { justify-self: end; color: var(--copper-light); border: 1px solid rgba(189, 125, 53, .38); padding: 5px 9px; letter-spacing: .12em; }
+.chronicle-topbar-actions { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.chronicle-state { color: var(--copper-light); border: 1px solid rgba(189, 125, 53, .38); padding: 5px 9px; letter-spacing: .12em; }
+.chronicle-team-trigger { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; color: #f1e4c8; background: rgba(189, 125, 53, .14); border: 1px solid rgba(224, 173, 102, .48); font: inherit; letter-spacing: .1em; cursor: pointer; transition: color 160ms var(--ease-out, ease-out), background 160ms var(--ease-out, ease-out), border-color 160ms var(--ease-out, ease-out), transform 160ms var(--ease-out, ease-out); }
+.chronicle-team-trigger:hover { color: #171512; background: var(--copper-light); border-color: var(--copper-light); transform: translateY(-1px); }
+.chronicle-team-trigger:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
 
 .chronicle-hero { max-width: 1050px; margin: 0 auto; padding: clamp(46px, 8vw, 106px) 32px clamp(40px, 7vw, 92px); }
 .chronicle-hero-frame { display: grid; grid-template-columns: minmax(170px, 260px) minmax(0, 1fr); gap: clamp(36px, 7vw, 94px); align-items: center; }
@@ -97,6 +101,22 @@
 .chronicle-lightbox-close:hover { color: #171512; background: var(--copper-light); transform: scale(1.05); }
 .chronicle-lightbox-close:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
 @keyframes chronicle-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+.chronicle-team-overlay { position: fixed; z-index: 50; inset: 0; display: flex; justify-content: flex-end; background: rgba(8, 7, 6, .66); backdrop-filter: blur(8px); animation: chronicle-lightbox-in 180ms var(--ease-out, ease-out) both; }
+.chronicle-team-panel { width: min(560px, 94vw); height: 100%; overflow-y: auto; padding: 34px 30px 42px; color: #f1e4c8; background: linear-gradient(160deg, #292019 0%, #171311 100%); border-left: 1px solid rgba(224, 173, 102, .5); box-shadow: -24px 0 70px rgba(0, 0, 0, .42); animation: chronicle-team-slide-in 260ms var(--ease-out, ease-out) both; }
+.chronicle-team-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding-bottom: 22px; border-bottom: 1px solid rgba(232, 216, 183, .17); }
+.chronicle-team-head p { margin: 0 0 8px; color: var(--copper-light); font-size: 10px; letter-spacing: .16em; }
+.chronicle-team-head h2 { margin: 0; color: #f6e6c4; font-family: 'Noto Serif TC', serif; font-size: 27px; letter-spacing: .06em; }
+.chronicle-team-close { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; padding: 0; color: #f1e4c8; background: rgba(232, 216, 183, .08); border: 1px solid rgba(232, 216, 183, .26); border-radius: 50%; cursor: pointer; transition: color 160ms var(--ease-out, ease-out), background 160ms var(--ease-out, ease-out), transform 160ms var(--ease-out, ease-out); }
+.chronicle-team-close:hover { color: #171512; background: var(--copper-light); transform: rotate(5deg); }
+.chronicle-team-close:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
+.chronicle-team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-top: 24px; }
+.chronicle-member-card { overflow: hidden; background: rgba(232, 216, 183, .07); border: 1px solid rgba(224, 173, 102, .24); box-shadow: 0 12px 24px rgba(0, 0, 0, .2); }
+.chronicle-member-card img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: center top; filter: saturate(.86) sepia(.05); }
+.chronicle-member-copy { padding: 13px 14px 16px; }
+.chronicle-member-copy h3 { margin: 0 0 8px; color: #f6e6c4; font-family: 'Noto Serif TC', serif; font-size: 18px; letter-spacing: .04em; }
+.chronicle-member-copy p { margin: 0; color: rgba(241, 228, 200, .68); font-family: 'Noto Serif TC', serif; font-size: 12px; line-height: 1.7; }
+.chronicle-member-copy .chronicle-member-meta { margin-bottom: 6px; color: var(--copper-light); font-family: inherit; font-size: 9px; letter-spacing: .08em; line-height: 1.5; }
+@keyframes chronicle-team-slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
 .chronicle-chapter blockquote { color: #6c321d; font-family: 'Noto Serif TC', serif; font-size: clamp(18px, 2.5vw, 22px); line-height: 1.72; text-align: center; margin: 33px 5px 0; padding: 23px 28px; border-top: 1px solid rgba(133, 47, 34, .45); border-bottom: 1px solid rgba(133, 47, 34, .45); font-weight: 700; text-wrap: pretty; }
 .chronicle-vow { text-align: center; color: #5d321e; font-family: 'Noto Serif TC', serif; font-size: 18px; line-height: 1.9; margin: 28px 0 6px; }
 .chronicle-vow p { margin: 0; }
@@ -120,7 +140,9 @@
 @media (max-width: 760px) {
   .chronicle-topbar { height: 56px; padding: 0 18px; grid-template-columns: 1fr auto; }
   .chronicle-topbar-title { display: none; }
-  .chronicle-state { font-size: 9px; padding: 4px 7px; }
+  .chronicle-topbar-actions { gap: 6px; }
+  .chronicle-state { display: none; }
+  .chronicle-team-trigger { padding: 7px 8px; font-size: 10px; letter-spacing: .06em; }
   .chronicle-hero { padding: 48px 23px 42px; }
   .chronicle-hero-frame { grid-template-columns: 1fr; gap: 34px; }
   .chronicle-cover { width: 145px; justify-self: start; margin-left: 15px; }
@@ -152,6 +174,13 @@
   .chronicle-lightbox-panel { max-width: 100%; max-height: calc(100vh - 32px); }
   .chronicle-lightbox-panel img { max-width: calc(100vw - 32px); max-height: calc(100vh - 88px); }
   .chronicle-lightbox-close { top: -12px; right: -6px; width: 34px; height: 34px; }
+  .chronicle-team-panel { width: 100%; padding: 25px 18px 34px; }
+  .chronicle-team-head h2 { font-size: 24px; }
+  .chronicle-team-grid { gap: 10px; padding-top: 18px; }
+  .chronicle-member-copy { padding: 10px 10px 12px; }
+  .chronicle-member-copy h3 { font-size: 15px; }
+  .chronicle-member-copy p { font-size: 10px; line-height: 1.55; }
+  .chronicle-member-copy .chronicle-member-meta { font-size: 8px; }
   .chronicle-chapter blockquote { margin: 28px 0 0; padding: 18px 9px; font-size: 18px; }
   .chronicle-vow { font-size: 17px; }
   .chronicle-footer { padding: 22px 18px 32px; font-size: 9px; letter-spacing: .08em; }
