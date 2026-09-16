@@ -363,7 +363,7 @@ export default function Chronicle() {
           <section className="chronicle-team-panel" onMouseDown={event => event.stopPropagation()}>
             <header className="chronicle-team-head">
               <div>
-                <p>冒險小隊・凡達林開篇</p>
+                <p>凡達林的同胞與夥伴</p>
                 <h2 id="team-panel-title">我們的一員</h2>
               </div>
               <button type="button" className="chronicle-team-close" onClick={() => setTeamOpen(false)} aria-label="關閉隊伍成員面板">
