@@ -137,12 +137,12 @@ const sections: Section[] = [
     ],
     illustrations: [
       {
-        src: "/manus-storage/our_phandalin_tavern_redrawn_e8ca699a.png",
+        src: "/manus-storage/our_phandalin_tavern_syeri_v2_623d58e3.png",
         alt: "哈爾丁在凡達林酒館與瓦里斯、謝里和帕克初次相遇",
         caption: "在酒館裡，陌生人第一次向我伸出手",
       },
       {
-        src: "/manus-storage/our_phandalin_illustration_divine_shield_v3_bf84b995.png",
+        src: "/manus-storage/our_phandalin_divine_shield_syeri_v2_cdd20b5f.png",
         alt: "哈爾丁在旅店高舉發出神聖光芒的盾牌，宣告這是摩拉丁給予的指引",
         caption: "這是摩拉丁給我們的指引",
       },
@@ -162,7 +162,7 @@ const sections: Section[] = [
       "牠的模樣或許令人不適，牠生活的地方也不是一般人願意靠近的地方，但牠只是用自己的方式活著，也替凡達林處理著其他人不願意碰的污物。我原本以為自己是來清除城鎮的威脅，卻在井底發現，我們也可能只是打擾了另一個居民生活的外來者。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_otyugh_redrawn_76ebbec6.png",
+      src: "/manus-storage/our_phandalin_otyugh_syeri_v2_11b69b3d.png",
       alt: "四名冒險者在凡達林井底面對奧圖格",
       caption: "井底的奧圖格：一場起於誤會的衝突",
     },
@@ -178,7 +178,7 @@ const sections: Section[] = [
       "我們決定先回凡達林休息、補充物資，隔天再回到井底，繼續探索這座重新開啟的礦坑。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_mine_redrawn_da0c448a.png",
+      src: "/manus-storage/our_phandalin_mine_syeri_v2_98b86d48.png",
       alt: "奧圖格爬進四名冒險者挖開的崩塌礦坑通道",
       caption: "崩塌的礦坑重新露出通往東方的道路",
     },
