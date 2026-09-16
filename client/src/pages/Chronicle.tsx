@@ -37,6 +37,8 @@ type StoryCharacter = {
   role: string;
   detail: string;
   tag: string;
+  image?: string;
+  alt?: string;
 };
 
 const partyMembers: PartyMember[] = [
@@ -80,6 +82,8 @@ const storyCharacters: StoryCharacter[] = [
     role: "井底居民・特別人物",
     detail: "牠替凡達林處理著其他人不願碰的污物，也許已經把礦坑當成新的棲身之處。",
     tag: "凡達林的污物清理者",
+    image: "/manus-storage/our_phandalin_otyugh_redrawn_76ebbec6.png",
+    alt: "奧圖格在凡達林井底的污水中活動",
   },
   {
     name: "幸運石神殿的修女",
@@ -440,7 +444,11 @@ export default function Chronicle() {
             <div className="chronicle-npc-list">
               {storyCharacters.map(character => (
                 <article className="chronicle-npc-card" key={character.name}>
-                  <div className="chronicle-npc-mark" aria-hidden="true"><ContactRound size={19} /></div>
+                  {character.image ? (
+                    <img className="chronicle-npc-image" src={character.image} alt={character.alt ?? character.name} />
+                  ) : (
+                    <div className="chronicle-npc-mark" aria-hidden="true"><ContactRound size={19} /></div>
+                  )}
                   <div>
                     <p className="chronicle-member-meta">{character.role}</p>
                     <h3>{character.name}</h3>
