@@ -59,7 +59,7 @@ const partyMembers: PartyMember[] = [
     alt: "瓦里斯，身披綠色斗篷並持長弓的高等精靈遊俠",
   },
   {
-    name: "謝里・Syeri",
+    name: "謝里",
     ancestry: "高等精靈",
     className: "知識吟遊詩人",
     detail: "以歌謠、故事與見聞保存世界的記憶。",
@@ -67,7 +67,7 @@ const partyMembers: PartyMember[] = [
     alt: "謝里，抱著魯特琴的高等精靈知識吟遊詩人",
   },
   {
-    name: "帕克・Park",
+    name: "帕克",
     ancestry: "半獸人",
     className: "心靈戰士",
     detail: "把意志化為力量，站在隊伍最前方。",
