@@ -162,7 +162,7 @@ const sections: Section[] = [
       "牠的模樣或許令人不適，牠生活的地方也不是一般人願意靠近的地方，但牠只是用自己的方式活著，也替凡達林處理著其他人不願意碰的污物。我原本以為自己是來清除城鎮的威脅，卻在井底發現，我們也可能只是打擾了另一個居民生活的外來者。",
     ],
     illustration: {
-      src: "/manus-storage/our_phandalin_otyugh_corrected_party_43fd07fe.png",
+      src: "/manus-storage/our_phandalin_otyugh_varis_corrected_v2_ab37309b.png",
       alt: "四名冒險者在凡達林井底面對奧圖格",
       caption: "井底的奧圖格：一場起於誤會的衝突",
     },
