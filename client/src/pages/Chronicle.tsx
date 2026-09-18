@@ -36,6 +36,7 @@ type StoryCharacter = {
   name: string;
   role: string;
   detail: string;
+  relationship: string;
   tag: string;
   image?: string;
   alt?: string;
@@ -81,14 +82,25 @@ const storyCharacters: StoryCharacter[] = [
     name: "奧圖格",
     role: "井底居民・特別人物",
     detail: "牠替凡達林處理著其他人不願碰的污物，也許已經把礦坑當成新的棲身之處。",
+    relationship: "哈爾丁與隊伍：從誤會中的衝突轉為接納；如今被視為凡達林的一員。",
     tag: "凡達林的污物清理者",
     image: "/manus-storage/our_phandalin_otyugh_redrawn_76ebbec6.png",
     alt: "奧圖格在凡達林井底的污水中活動",
   },
   {
+    name: "赫約爾達克．空盔",
+    role: "佐祖拉之憩・失落的矮人",
+    detail: "曾被奪心魔封在黑色瑪瑙陶罐中的矮人採礦隊長。他只說了一句「嘿，矮人，幫我。」在謎題解開後重新獲得身體，並帶隊伍找到符文牆後的金庫與遺物。",
+    relationship: "哈爾丁：把他視為先獲救的同胞，而不是可以利用的工具；謝里：解開陶罐謎題；全隊：協助他重新回到世界。",
+    tag: "從陶罐中獲救的同胞",
+    image: "/manus-storage/pasted_file_w0wuYC_image_34af8e1e.png",
+    alt: "赫約爾達克．空盔，身軀灰藍、長著淡藍晶體鬍鬚的矮人亡者",
+  },
+  {
     name: "加拉埃爾",
     role: "中央廣場・幸運石神社",
     detail: "幸運石神社的修女。在神社一角被碰塌後出來查看，接受哈爾丁的道歉，並告訴他酒館裡有矮人同胞。",
+    relationship: "哈爾丁：接受他的道歉，成為他在凡達林最早遇見的善意人物之一。",
     tag: "幸運石神社的修女",
     image: "/manus-storage/galael_portrait_cropped_c72b8df6.png",
     alt: "加拉埃爾，幸運石神社的修女頭像",
@@ -97,6 +109,7 @@ const storyCharacters: StoryCharacter[] = [
     name: "格溫",
     role: "凡達林酒館",
     detail: "在酒館裡講述矮人堡壘的故事，讓哈爾丁得知凡達林東北方有一座名為「佐祖拉之憩」的要塞。",
+    relationship: "哈爾丁：提供前往佐祖拉之憩的關鍵消息，成為矮人家園線索的引路人。",
     tag: "堡壘故事的講述者",
     image: "/manus-storage/gwen_portrait_cropped_91094263.png",
     alt: "格溫，凡達林酒館裡講述堡壘故事的人",
@@ -105,6 +118,7 @@ const storyCharacters: StoryCharacter[] = [
     name: "塔瑪拉",
     role: "凡達林酒館",
     detail: "托布倫的女兒。目前已知她與托布倫的父女關係。",
+    relationship: "哈爾丁：透過托布倫與石丘旅館連結在一起；她是凡達林日常生活中的一名年輕居民。",
     tag: "托布倫之女",
     image: "/manus-storage/tamara_portrait_cropped_3437110f.png",
     alt: "塔瑪拉，托布倫的女兒頭像",
@@ -113,6 +127,7 @@ const storyCharacters: StoryCharacter[] = [
     name: "酒館裡的矮人同胞",
     role: "凡達林酒館",
     detail: "他們告訴哈爾丁，鎮上沒有摩拉丁神殿，而神殿或許位於礦坑之中。",
+    relationship: "哈爾丁：在異鄉遇見的矮人同胞；他們的消息讓他決定追尋佐祖拉之憩與失落的神殿。",
     tag: "凡達林的同胞",
   },
 ];
@@ -525,7 +540,7 @@ export default function Chronicle() {
           <section className="chronicle-npc-panel" onMouseDown={event => event.stopPropagation()}>
             <header className="chronicle-team-head">
               <div>
-                <p>凡達林的故事人物</p>
+                <p>凡達林的故事人物・關係紀錄</p>
                 <h2 id="npc-panel-title">我們遇見的人</h2>
               </div>
               <button type="button" className="chronicle-team-close" onClick={() => setNpcOpen(false)} aria-label="關閉故事人物面板">
@@ -551,6 +566,7 @@ export default function Chronicle() {
                     <p className="chronicle-member-meta">{character.role}</p>
                     <h3>{character.name}</h3>
                     <p>{character.detail}</p>
+                    <p className="chronicle-npc-relationship"><span>關係紀錄</span>{character.relationship}</p>
                     <span className="chronicle-npc-tag">{character.tag}</span>
                   </div>
                 </article>

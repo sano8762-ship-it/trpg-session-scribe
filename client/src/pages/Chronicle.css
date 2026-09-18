@@ -133,6 +133,8 @@
 .chronicle-npc-card h3 { margin: 0 0 7px; color: #f6e6c4; font-family: 'Noto Serif TC', serif; font-size: 17px; letter-spacing: .04em; }
 .chronicle-npc-card > div:last-child > p:not(.chronicle-member-meta) { margin: 0; color: rgba(241, 228, 200, .72); font-family: 'Noto Serif TC', serif; font-size: 12px; line-height: 1.75; }
 .chronicle-npc-card .chronicle-member-meta { margin: 0 0 5px; color: #d08c68; font-family: inherit; font-size: 9px; letter-spacing: .08em; line-height: 1.5; }
+.chronicle-npc-card .chronicle-npc-relationship { margin-top: 10px !important; padding-top: 9px; color: rgba(241, 228, 200, .82); border-top: 1px solid rgba(202, 117, 88, .2); }
+.chronicle-npc-relationship span { display: block; margin-bottom: 3px; color: #d08c68; font-size: 9px; letter-spacing: .1em; }
 .chronicle-npc-tag { display: inline-block; margin-top: 11px; padding: 4px 7px; color: rgba(241, 228, 200, .64); background: rgba(133, 47, 34, .2); border: 1px solid rgba(202, 117, 88, .25); font-size: 9px; letter-spacing: .08em; }
 .chronicle-chapter blockquote { color: #6c321d; font-family: 'Noto Serif TC', serif; font-size: clamp(18px, 2.5vw, 22px); line-height: 1.72; text-align: center; margin: 33px 5px 0; padding: 23px 28px; border-top: 1px solid rgba(133, 47, 34, .45); border-bottom: 1px solid rgba(133, 47, 34, .45); font-weight: 700; text-wrap: pretty; }
 .chronicle-vow { text-align: center; color: #5d321e; font-family: 'Noto Serif TC', serif; font-size: 18px; line-height: 1.9; margin: 28px 0 6px; }
