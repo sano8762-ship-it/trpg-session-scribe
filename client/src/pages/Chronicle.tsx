@@ -249,7 +249,7 @@ const sections: Section[] = [
       "他不是沒有做錯事，但他更像一個被派出來找食物的孩子，而不是決定要摧毀凡達林的戰士。我讓他留在果園工作：吃一顆蘋果，就採十顆放進推車。這不是懲罰，是讓他明白食物不是憑空出現的。只要願意工作、停止傷害別人，就有機會成為我們的一員。",
     ],
     illustration: {
-      src: "/manus-storage/01_apple_orchard_goblin_choice_v2_0402f850.png",
+      src: "/manus-storage/01_apple_orchard_goblin_choice_d8dda97e.png",
       alt: "哈爾丁在果園拿蘋果邀請受傷的哥布林加入共同體",
       caption: "凡達林可以讓人留下來",
     },
