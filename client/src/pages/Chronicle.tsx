@@ -90,7 +90,7 @@ const storyCharacters: StoryCharacter[] = [
     role: "中央廣場・幸運石神社",
     detail: "幸運石神社的修女。在神社一角被碰塌後出來查看，接受哈爾丁的道歉，並告訴他酒館裡有矮人同胞。",
     tag: "幸運石神社的修女",
-    image: "/manus-storage/galael_portrait_cropped_c4b71fec.png",
+    image: "/manus-storage/galael_portrait_cropped_c72b8df6.png",
     alt: "加拉埃爾，幸運石神社的修女頭像",
   },
   {
@@ -98,7 +98,7 @@ const storyCharacters: StoryCharacter[] = [
     role: "凡達林酒館",
     detail: "在酒館裡講述矮人堡壘的故事，讓哈爾丁得知凡達林東北方有一座名為「佐祖拉之憩」的要塞。",
     tag: "堡壘故事的講述者",
-    image: "/manus-storage/gwen_portrait_cropped_a0f3a264.png",
+    image: "/manus-storage/gwen_portrait_cropped_91094263.png",
     alt: "格溫，凡達林酒館裡講述堡壘故事的人",
   },
   {
@@ -106,7 +106,7 @@ const storyCharacters: StoryCharacter[] = [
     role: "凡達林酒館",
     detail: "托布倫的女兒。目前已知她與托布倫的父女關係。",
     tag: "托布倫之女",
-    image: "/manus-storage/tamara_portrait_cropped_470cadd8.png",
+    image: "/manus-storage/tamara_portrait_cropped_3437110f.png",
     alt: "塔瑪拉，托布倫的女兒頭像",
   },
   {
