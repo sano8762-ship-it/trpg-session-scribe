@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, ContactRound, Flame, Hammer, Maximize2, Music2, ScrollText, Users, X } from "lucide-react";
+import { ChevronDown, ContactRound, Flame, Hammer, Maximize2, ScrollText, Users, X } from "lucide-react";
 import "./Chronicle.css";
 
 type Illustration = { src: string; alt: string; caption: string };
@@ -416,9 +416,6 @@ export default function Chronicle() {
           <button type="button" className="chronicle-npc-trigger" onClick={() => { setTeamOpen(false); setNpcOpen(true); }}>
             <ContactRound size={14} /> <span>故事人物</span>
           </button>
-          <a href="/bram" className="chronicle-bram-link">
-            <Music2 size={14} /> <span>布拉姆日記</span>
-          </a>
         </div>
       </header>
 

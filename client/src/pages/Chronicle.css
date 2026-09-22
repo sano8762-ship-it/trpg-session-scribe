@@ -45,9 +45,6 @@
 .chronicle-npc-trigger { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; color: #f1e4c8; background: rgba(133, 47, 34, .18); border: 1px solid rgba(202, 117, 88, .46); font: inherit; letter-spacing: .1em; cursor: pointer; transition: color 160ms var(--ease-out, ease-out), background 160ms var(--ease-out, ease-out), border-color 160ms var(--ease-out, ease-out), transform 160ms var(--ease-out, ease-out); }
 .chronicle-npc-trigger:hover { color: #171512; background: #d08c68; border-color: #d08c68; transform: translateY(-1px); }
 .chronicle-npc-trigger:focus-visible { outline: 2px solid #d08c68; outline-offset: 4px; }
-.chronicle-bram-link { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; color: #f1e4c8; background: rgba(189, 125, 53, .1); border: 1px solid rgba(224, 173, 102, .36); font: inherit; letter-spacing: .1em; text-decoration: none; transition: color 160ms var(--ease-out, ease-out), background 160ms var(--ease-out, ease-out), border-color 160ms var(--ease-out, ease-out), transform 160ms var(--ease-out, ease-out); }
-.chronicle-bram-link:hover { color: #171512; background: #e0ad66; border-color: #e0ad66; transform: translateY(-1px); }
-.chronicle-bram-link:focus-visible { outline: 2px solid #e0ad66; outline-offset: 4px; }
 
 .chronicle-hero { max-width: 1050px; margin: 0 auto; padding: clamp(46px, 8vw, 106px) 32px clamp(40px, 7vw, 92px); }
 .chronicle-hero-frame { display: grid; grid-template-columns: minmax(170px, 260px) minmax(0, 1fr); gap: clamp(36px, 7vw, 94px); align-items: center; }
@@ -164,7 +161,7 @@
   .chronicle-topbar-title { display: none; }
   .chronicle-topbar-actions { gap: 6px; }
   .chronicle-state { display: none; }
-  .chronicle-team-trigger, .chronicle-npc-trigger, .chronicle-bram-link { padding: 7px 8px; font-size: 10px; letter-spacing: .04em; }
+  .chronicle-team-trigger, .chronicle-npc-trigger { padding: 7px 8px; font-size: 10px; letter-spacing: .04em; }
   .chronicle-hero { padding: 48px 23px 42px; }
   .chronicle-hero-frame { grid-template-columns: 1fr; gap: 34px; }
   .chronicle-cover { width: 145px; justify-self: start; margin-left: 15px; }
