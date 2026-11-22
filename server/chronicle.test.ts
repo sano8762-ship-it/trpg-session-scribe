@@ -13,7 +13,7 @@ const chapters = Array.from(
 
 describe("《我們的凡達林》章節編排", () => {
   it("依序收錄2026-10-23團錄的六章，且章節識別碼不重複", () => {
-    expect(chapters.slice(-6)).toEqual([
+    expect(chapters.slice(16, 22)).toEqual([
       { id: "mine-rails", numeral: "十七", title: "老礦軌與矮人遺骸" },
       { id: "burning-drill", numeral: "十八", title: "燃燒的鑽頭" },
       { id: "obsidian-sanctuary", numeral: "十九", title: "熔岩之上的聖所" },
@@ -24,8 +24,8 @@ describe("《我們的凡達林》章節編排", () => {
     expect(new Set(chapters.map(chapter => chapter.id)).size).toBe(chapters.length);
   });
 
-  it("更新連續書寫提示至第二十三章", () => {
-    expect(source).toContain("第二十三章尚未落筆");
+  it("更新連續書寫提示至第三十一章", () => {
+    expect(source).toContain("第三十一章尚未落筆");
     expect(source).not.toContain("第十七章尚未落筆");
   });
 });
