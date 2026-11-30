@@ -55,6 +55,14 @@ describe("2026-11-22 approved journal update", () => {
     expect(prose).not.toContain("——");
     expect(additions.every(chapter => chapter.illustration === undefined)).toBe(true);
   });
+  it("records the shop conversation in Haldrin's voice rather than editorial instructions", () => {
+    const shopChapter = additions.find(chapter => chapter.title === "帶著怪物殘骸去找格溫");
+    const shopProse = shopChapter?.paragraphs.join("\n") ?? "";
+    expect(shopProse).toContain("瓦里斯換了一把彎刀");
+    expect(shopProse).toContain("其他東西還得等消息回來，才知道有沒有著落");
+    expect(shopProse).not.toContain("我不會把它們寫成");
+    expect(shopProse).not.toContain("稿件");
+  });
   it("moves the continuation prompt beyond chapter 30", () => {
     expect(source).toContain("第三十一章尚未落筆");
     expect(source).not.toContain("第二十三章尚未落筆");
