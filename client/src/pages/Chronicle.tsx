@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ContactRound, Flame, Hammer, Maximize2, ScrollText, Users, X } from "lucide-react";
 import "./Chronicle.css";
+import ChronicleBgm from "@/components/ChronicleBgm";
 
 type Illustration = { src: string; alt: string; caption: string };
 
@@ -828,6 +829,18 @@ export default function Chronicle() {
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
   const [teamOpen, setTeamOpen] = useState(false);
   const [npcOpen, setNpcOpen] = useState(false);
+  const tocListRef = useRef<HTMLOListElement>(null);
+
+  // 只捲目錄本身，讓目前章節留在可見範圍，不影響內文的捲動位置。
+  useEffect(() => {
+    const list = tocListRef.current;
+    const item = list?.querySelector<HTMLElement>("li.is-active");
+    if (!list || !item) return;
+    const listBox = list.getBoundingClientRect();
+    const itemBox = item.getBoundingClientRect();
+    if (itemBox.top < listBox.top) list.scrollTop -= listBox.top - itemBox.top + itemBox.height;
+    else if (itemBox.bottom > listBox.bottom) list.scrollTop += itemBox.bottom - listBox.bottom + itemBox.height;
+  }, [activeId]);
 
   useEffect(() => {
     document.title = "《我們的凡達林》｜哈爾丁・鎮爐";
@@ -938,10 +951,10 @@ export default function Chronicle() {
       <div className="chronicle-layout">
         <aside className="chronicle-toc" aria-label="章節導覽">
           <div className="chronicle-toc-head"><ScrollText size={17} /><span>目錄</span></div>
-          <ol>
+          <ol ref={tocListRef}>
             {sections.map(section => (
               <li key={section.id} className={activeId === section.id ? "is-active" : ""}>
-                <a href={`#${section.id}`} onClick={event => { event.preventDefault(); goTo(section.id); }}>
+                <a href={`#${section.id}`} aria-current={activeId === section.id ? "location" : undefined} onClick={event => { event.preventDefault(); goTo(section.id); }}>
                   <b>{section.numeral}</b><span>{section.title}</span>
                 </a>
               </li>
@@ -1075,6 +1088,8 @@ export default function Chronicle() {
           </div>
         </div>
       )}
+
+      <ChronicleBgm />
 
       <footer className="chronicle-footer">
         <span>哈爾丁・鎮爐</span><i /><span>《我們的凡達林》</span><i /><span>持續書寫中</span>
