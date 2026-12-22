@@ -128,6 +128,7 @@
 .chronicle-npc-card { display: grid; grid-template-columns: 43px 1fr; gap: 14px; padding: 17px 16px; background: rgba(232, 216, 183, .07); border: 1px solid rgba(202, 117, 88, .28); box-shadow: 0 12px 24px rgba(0, 0, 0, .18); }
 .chronicle-npc-image-button { display: block; width: 43px; height: 43px; padding: 0; background: transparent; border: 0; border-radius: 50%; cursor: zoom-in; }
 .chronicle-npc-image { display: block; width: 43px; height: 43px; object-fit: cover; object-position: center; border: 1px solid rgba(202, 117, 88, .54); border-radius: 50%; filter: saturate(.86) sepia(.05); }
+.chronicle-npc-image[src$="portrait-hjoldak.webp"] { object-position: center 20%; }
 .chronicle-npc-image-button:hover .chronicle-npc-image { border-color: var(--copper-light); filter: saturate(1) sepia(.05); transform: scale(1.06); }
 .chronicle-npc-image-button:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
 .chronicle-npc-image-button .chronicle-npc-image { transition: border-color 160ms var(--ease-out, ease-out), filter 160ms var(--ease-out, ease-out), transform 160ms var(--ease-out, ease-out); }
