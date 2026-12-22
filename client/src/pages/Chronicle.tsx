@@ -125,11 +125,11 @@ const storyCharacters: StoryCharacter[] = [
   {
     name: "塔瑪拉",
     role: "凡達林酒館",
-    detail: "托布倫的女兒。目前已知她與托布倫的父女關係。",
-    relationship: "哈爾丁：透過托布倫與石丘旅館連結在一起；她是凡達林日常生活中的一名年輕居民。",
-    tag: "托布倫之女",
+    detail: "住在凡達林的年輕女矮人。",
+    relationship: "哈爾丁：在凡達林的酒館認識的矮人同胞；她是鎮上日常生活中的一名年輕居民。",
+    tag: "凡達林的女矮人",
     image: "/images/chronicle/portrait-tamara.webp",
-    alt: "塔瑪拉，托布倫的女兒頭像",
+    alt: "塔瑪拉，凡達林的女矮人頭像",
   },
   {
     name: "酒館裡的矮人同胞",
