@@ -52,6 +52,6 @@ describe("2026-12 三場團錄（12-07、12-14、12-21）", () => {
   });
   it("12-14 的紀錄在戰鬥中途沒有聲音，章節據實停筆，不編造結局", () => {
     const last = bySession("2026-12-14").at(-1)!;
-    expect(last.paragraphs.join("\n")).toContain("紀錄，在這裡中斷了");
+    expect(last.paragraphs.join("\n")).toContain("我的手稿在這裡缺了幾頁");
   });
 });
