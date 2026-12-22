@@ -69,14 +69,16 @@
 .chronicle-meta b { color: var(--copper); font-weight: 400; }
 
 .chronicle-layout { max-width: 1160px; margin: 0 auto; padding: 0 32px 72px; display: grid; grid-template-columns: 185px minmax(0, 720px); justify-content: center; align-items: start; gap: clamp(36px, 6vw, 80px); }
-.chronicle-toc { position: sticky; top: 30px; border-top: 1px solid rgba(224, 173, 102, .47); padding-top: 15px; }
+.chronicle-toc { position: sticky; top: 30px; max-height: calc(100vh - 60px); display: flex; flex-direction: column; border-top: 1px solid rgba(224, 173, 102, .47); padding-top: 15px; }
 .chronicle-toc-head { display: flex; align-items: center; gap: 8px; color: var(--copper-light); font-family: 'Noto Serif TC', serif; font-size: 12px; letter-spacing: .16em; margin-bottom: 12px; }
-.chronicle-toc ol { list-style: none; padding: 0; margin: 0; border-left: 1px solid rgba(232, 216, 183, .17); }
+.chronicle-toc ol { list-style: none; padding: 0; margin: 0; border-left: 1px solid rgba(232, 216, 183, .17); min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(224, 173, 102, .4) transparent; }
+.chronicle-toc a:focus-visible { outline: 1px solid var(--copper-light); outline-offset: -2px; }
+.chronicle-toc-head, .chronicle-toc-foot { flex-shrink: 0; }
 .chronicle-toc li { position: relative; }
 .chronicle-toc a { display: grid; grid-template-columns: 20px 1fr; gap: 8px; text-decoration: none; color: rgba(241, 228, 200, .51); padding: 9px 0 9px 13px; font-size: 11px; line-height: 1.45; transition: color 180ms var(--ease-out, ease-out), transform 180ms var(--ease-out, ease-out); }
 .chronicle-toc a:hover { color: #f3d6a4; transform: translateX(3px); }
 .chronicle-toc a b { color: var(--copper); font-family: 'Noto Serif TC', serif; font-weight: 500; }
-.chronicle-toc li.is-active::before { content: ""; position: absolute; left: -1px; top: 8px; width: 2px; height: 25px; background: var(--copper-light); box-shadow: 0 0 8px var(--copper-light); }
+.chronicle-toc li.is-active::before { content: ""; position: absolute; left: 0; top: 8px; width: 2px; height: 25px; background: var(--copper-light); box-shadow: 0 0 8px var(--copper-light); }
 .chronicle-toc li.is-active a { color: #f5dfb9; }
 .chronicle-toc-foot { margin-top: 27px; color: rgba(241, 228, 200, .36); font-size: 10px; letter-spacing: .08em; display: flex; align-items: center; gap: 8px; }
 .chronicle-toc-foot i { display: block; width: 18px; height: 1px; background: var(--ember); }
@@ -126,6 +128,7 @@
 .chronicle-npc-card { display: grid; grid-template-columns: 43px 1fr; gap: 14px; padding: 17px 16px; background: rgba(232, 216, 183, .07); border: 1px solid rgba(202, 117, 88, .28); box-shadow: 0 12px 24px rgba(0, 0, 0, .18); }
 .chronicle-npc-image-button { display: block; width: 43px; height: 43px; padding: 0; background: transparent; border: 0; border-radius: 50%; cursor: zoom-in; }
 .chronicle-npc-image { display: block; width: 43px; height: 43px; object-fit: cover; object-position: center; border: 1px solid rgba(202, 117, 88, .54); border-radius: 50%; filter: saturate(.86) sepia(.05); }
+.chronicle-npc-image[src$="portrait-hjoldak.webp"] { object-position: center 20%; }
 .chronicle-npc-image-button:hover .chronicle-npc-image { border-color: var(--copper-light); filter: saturate(1) sepia(.05); transform: scale(1.06); }
 .chronicle-npc-image-button:focus-visible { outline: 2px solid var(--copper-light); outline-offset: 4px; }
 .chronicle-npc-image-button .chronicle-npc-image { transition: border-color 160ms var(--ease-out, ease-out), filter 160ms var(--ease-out, ease-out), transform 160ms var(--ease-out, ease-out); }
@@ -217,3 +220,8 @@
   .chronicle-hero { padding-inline: 20px; }
   .chronicle-paper { padding-inline: 21px; }
 }
+
+.chronicle-bgm { position: fixed; right: 16px; bottom: 16px; z-index: 9; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(23, 21, 18, .94); border: 1px solid rgba(224, 173, 102, .47); border-radius: 999px; color: #f1e4c8; }
+.chronicle-bgm button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: rgba(224, 173, 102, .18); color: inherit; cursor: pointer; }
+.chronicle-bgm button:focus-visible, .chronicle-bgm input:focus-visible { outline: 1px solid #f3d6a4; outline-offset: 2px; }
+.chronicle-bgm input { width: 88px; accent-color: #e0ad66; }

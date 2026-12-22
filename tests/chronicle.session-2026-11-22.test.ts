@@ -33,8 +33,10 @@ const additions = chapters.filter(chapter => chapter.id.startsWith("session-2026
 
 describe("2026-11-22 approved journal update", () => {
   it("retains the previous 22 chapters byte-for-byte", () => {
-    const legacy = source.split("const sections: Section[] = [")[1].split('\n  {\n    id: "session-2026-11-22-1"')[0];
-    expect(createHash("sha256").update(legacy).digest("hex").startsWith("30aca77110f8")).toBe(true);
+    const legacy = source.replace(/\r\n/g, "\n").split("const sections: Section[] = [")[1].split('\n  {\n    id: "session-2026-11-22-1"')[0]
+      // 定稿配圖是後來加的單行欄位；拿掉它之後，原文仍須一字不差。
+      .replace(/^ {4}illustration: \{ src: "images\/chronicle\/.*\r?\n/gm, "");
+    expect(createHash("sha256").update(legacy).digest("hex").startsWith("808481848ebf")).toBe(true);
     expect(chapters).toHaveLength(47);
   });
   it("adds eight numbered chapters with distinct anchors", () => {
@@ -46,14 +48,16 @@ describe("2026-11-22 approved journal update", () => {
     expect(new Set(chapters.map(chapter => chapter.id)).size).toBe(47);
     expect(additions.every(chapter => chapter.paragraphs.length > 0)).toBe(true);
   });
-  it("includes approved narrative but excludes editing notes and new illustrations", () => {
+  it("includes approved narrative but excludes editing notes", () => {
     const prose = additions.flatMap(chapter => chapter.paragraphs).join("\n");
     expect(prose).toContain("我高舉戰鎚");
     expect(prose).toContain("我們決定去找哈利亞");
     expect(prose).not.toContain("校稿備註");
     expect(prose).not.toContain("長休");
     expect(prose).not.toContain("——");
-    expect(additions.every(chapter => chapter.illustration === undefined)).toBe(true);
+    expect(additions.map(chapter => (chapter.illustration as { src: string }).src)).toEqual(
+      [23, 24, 25, 26, 27, 28, 29, 30].map(n => `images/chronicle/ch${n}.webp`),
+    );
   });
   it("records the shop conversation in Haldrin's voice rather than editorial instructions", () => {
     const shopChapter = additions.find(chapter => chapter.title === "帶著怪物殘骸去找格溫");
