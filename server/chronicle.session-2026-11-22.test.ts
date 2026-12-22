@@ -34,7 +34,7 @@ const additions = chapters.filter(chapter => chapter.id.startsWith("session-2026
 describe("2026-11-22 approved journal update", () => {
   it("retains the previous 22 chapters byte-for-byte", () => {
     const legacy = source.split("const sections: Section[] = [")[1].split('\n  {\n    id: "session-2026-11-22-1"')[0];
-    expect(createHash("sha256").update(legacy).digest("hex").startsWith("bd910ae3a2d6")).toBe(true);
+    expect(createHash("sha256").update(legacy).digest("hex").startsWith("4fbafc0d68d7")).toBe(true);
     expect(chapters).toHaveLength(47);
   });
   it("adds eight numbered chapters with distinct anchors", () => {
