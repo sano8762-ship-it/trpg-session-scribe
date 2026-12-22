@@ -75,9 +75,9 @@
 .chronicle-toc a:focus-visible { outline: 1px solid var(--copper-light); outline-offset: -2px; }
 .chronicle-toc-head, .chronicle-toc-foot { flex-shrink: 0; }
 .chronicle-toc li { position: relative; }
-.chronicle-toc a { display: grid; grid-template-columns: 20px 1fr; gap: 8px; text-decoration: none; color: rgba(241, 228, 200, .51); padding: 9px 0 9px 13px; font-size: 11px; line-height: 1.45; transition: color 180ms var(--ease-out, ease-out), transform 180ms var(--ease-out, ease-out); }
+.chronicle-toc a { display: grid; grid-template-columns: 3em 1fr; gap: 8px; text-decoration: none; color: rgba(241, 228, 200, .51); padding: 9px 0 9px 13px; font-size: 11px; line-height: 1.45; transition: color 180ms var(--ease-out, ease-out), transform 180ms var(--ease-out, ease-out); }
 .chronicle-toc a:hover { color: #f3d6a4; transform: translateX(3px); }
-.chronicle-toc a b { color: var(--copper); font-family: 'Noto Serif TC', serif; font-weight: 500; }
+.chronicle-toc a b { color: var(--copper); font-family: 'Noto Serif TC', serif; font-weight: 500; white-space: nowrap; }
 .chronicle-toc li.is-active::before { content: ""; position: absolute; left: 0; top: 8px; width: 2px; height: 25px; background: var(--copper-light); box-shadow: 0 0 8px var(--copper-light); }
 .chronicle-toc li.is-active a { color: #f5dfb9; }
 .chronicle-toc-foot { margin-top: 27px; color: rgba(241, 228, 200, .36); font-size: 10px; letter-spacing: .08em; display: flex; align-items: center; gap: 8px; }
