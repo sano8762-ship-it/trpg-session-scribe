@@ -90,7 +90,7 @@
 .chronicle-chapter { position: relative; z-index: 1; scroll-margin-top: 88px; padding-top: clamp(42px, 7vw, 68px); }
 .chronicle-chapter + .chronicle-chapter { margin-top: 4px; }
 .chronicle-chapter-head { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 16px; margin-bottom: 26px; }
-.chronicle-chapter-head span { color: #8b542a; font-size: 10px; letter-spacing: .1em; text-align: center; border: 1px solid rgba(125, 76, 34, .48); padding: 8px 2px; }
+.chronicle-chapter-head span { color: #8b542a; font-size: 10px; letter-spacing: .1em; text-align: center; border: 1px solid rgba(125, 76, 34, .48); padding: 8px 2px; line-height: 1.45; white-space: nowrap; }
 .chronicle-chapter-head h2 { color: #432f1e; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: clamp(23px, 3.3vw, 31px); line-height: 1.25; margin: 0; letter-spacing: .035em; text-wrap: pretty; }
 .chronicle-prose { font-family: 'Noto Serif TC', serif; font-size: 16px; line-height: 2.08; letter-spacing: .035em; text-wrap: pretty; }
 .chronicle-prose p { margin: 0 0 1.15em; }

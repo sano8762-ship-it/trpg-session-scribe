@@ -1004,7 +1004,7 @@ export default function Chronicle() {
           {sections.map(section => (
             <section className="chronicle-chapter" id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
               <header className="chronicle-chapter-head">
-                <span>第 {section.numeral} 章</span>
+                <span>第<br />{section.numeral}<br />章</span>
                 <h2 id={`${section.id}-title`}>{section.title}</h2>
               </header>
               <div className="chronicle-prose">
