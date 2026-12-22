@@ -35,7 +35,7 @@ describe("2026-11-22 approved journal update", () => {
   it("retains the previous 22 chapters byte-for-byte", () => {
     const legacy = source.split("const sections: Section[] = [")[1].split('\n  {\n    id: "session-2026-11-22-1"')[0];
     expect(createHash("sha256").update(legacy).digest("hex").startsWith("bd910ae3a2d6")).toBe(true);
-    expect(chapters).toHaveLength(30);
+    expect(chapters).toHaveLength(47);
   });
   it("adds eight numbered chapters with distinct anchors", () => {
     expect(additions.map(chapter => chapter.numeral)).toEqual(["二十三", "二十四", "二十五", "二十六", "二十七", "二十八", "二十九", "三十"]);
@@ -43,7 +43,7 @@ describe("2026-11-22 approved journal update", () => {
       "回到凡達林", "格溫與古老的矮人遺址", "沿著足跡尋找皮普", "山丘下的矮人舊居",
       "杜馬索因的神龕與亡者遺言", "把皮普送回家", "帶著怪物殘骸去找格溫", "果園裡的異變",
     ]);
-    expect(new Set(chapters.map(chapter => chapter.id)).size).toBe(30);
+    expect(new Set(chapters.map(chapter => chapter.id)).size).toBe(47);
     expect(additions.every(chapter => chapter.paragraphs.length > 0)).toBe(true);
   });
   it("includes approved narrative but excludes editing notes and new illustrations", () => {
@@ -63,8 +63,8 @@ describe("2026-11-22 approved journal update", () => {
     expect(shopProse).not.toContain("我不會把它們寫成");
     expect(shopProse).not.toContain("稿件");
   });
-  it("moves the continuation prompt beyond chapter 30", () => {
-    expect(source).toContain("第三十一章尚未落筆");
-    expect(source).not.toContain("第二十三章尚未落筆");
+  it("moves the continuation prompt beyond chapter 47", () => {
+    expect(source).toContain("第四十八章尚未落筆");
+    expect(source).not.toContain("第三十一章尚未落筆");
   });
 });

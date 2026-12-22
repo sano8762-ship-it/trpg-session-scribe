@@ -24,8 +24,8 @@ describe("《我們的凡達林》章節編排", () => {
     expect(new Set(chapters.map(chapter => chapter.id)).size).toBe(chapters.length);
   });
 
-  it("更新連續書寫提示至第三十一章", () => {
-    expect(source).toContain("第三十一章尚未落筆");
-    expect(source).not.toContain("第十七章尚未落筆");
+  it("更新連續書寫提示至第四十八章", () => {
+    expect(source).toContain("第四十八章尚未落筆");
+    expect(source).not.toContain("第三十一章尚未落筆");
   });
 });
