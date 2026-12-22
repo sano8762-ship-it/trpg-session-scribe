@@ -116,7 +116,7 @@ const storyCharacters: StoryCharacter[] = [
   {
     name: "格溫",
     role: "凡達林酒館",
-    detail: "在酒館裡講述矮人堡壘的故事，讓哈爾丁得知凡達林東北方有一座名為「佐祖拉之憩」的要塞。",
+    detail: "這位女矮人在酒館裡講述矮人堡壘的故事，讓哈爾丁得知凡達林東北方有一座名為「佐祖拉之憩」的要塞。",
     relationship: "哈爾丁：提供前往佐祖拉之憩的關鍵消息，成為矮人家園線索的引路人。",
     tag: "堡壘故事的講述者",
     image: "/manus-storage/gwen_portrait_cropped_91094263.png",
